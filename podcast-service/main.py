@@ -9,7 +9,7 @@ import time
 from typing import Any, Dict, List, Optional
 
 import requests
-from fastapi import FastAPI, HTTPException, Response
+from fastapi import FastAPI, File, Form, HTTPException, Response, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from google.cloud import storage
 from pydantic import BaseModel
@@ -26,6 +26,7 @@ app.add_middleware(
 
 BUCKET_NAME = os.environ.get("GCS_BUCKET", "d-dialog-hub.firebasestorage.app")
 OVERRIDES_BLOB = "roshaket/summaries_overrides.json"
+WEEKLY_NEWS_BLOB = "roshaket/weekly_news_index.json"
 OFER_VOICE_ID = os.environ.get("ELEVEN_VOICE_OFER", "IXZoL6GLiwH62df6VBtq")
 HOST_VOICE_ID = os.environ.get("ELEVEN_VOICE_HOST", "EXAVITQu4vr4xnSDxMaL")
 ELEVEN_MODEL_ID = os.environ.get("ELEVEN_MODEL", "eleven_v4")
@@ -300,6 +301,73 @@ def get_summaries(includeDrafts: bool = False):
     if not includeDrafts:
         items = [s for s in items if s.get("status") != "draft"]
     return {"summaries": items}
+
+
+def read_weekly_news_index() -> Dict[str, Any]:
+    try:
+        bucket = get_bucket()
+        blob = bucket.blob(WEEKLY_NEWS_BLOB)
+        if not blob.exists():
+            return {}
+        data = json.loads(blob.download_as_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def write_weekly_news_index(index_data: Dict[str, Any]) -> None:
+    bucket = get_bucket()
+    blob = bucket.blob(WEEKLY_NEWS_BLOB)
+    blob.cache_control = "no-cache, max-age=0"
+    blob.upload_from_string(
+        json.dumps(index_data, ensure_ascii=False, indent=2),
+        content_type="application/json; charset=utf-8",
+    )
+
+
+@app.get("/weekly-news")
+def get_weekly_news():
+    return {"ok": True, "editions": read_weekly_news_index()}
+
+
+@app.post("/upload-weekly-news")
+async def upload_weekly_news(
+    weekNum: int = Form(...),
+    title: str = Form(""),
+    duration: str = Form(""),
+    adminEmail: str = Form(""),
+    file: UploadFile = File(...),
+):
+    if adminEmail.strip().lower() not in ADMIN_EMAILS:
+        raise HTTPException(status_code=403, detail="Unauthorized")
+    ts = int(time.time())
+    filename = f"weekly_news_w{weekNum}_{ts}.mp4"
+    bucket = get_bucket()
+    blob = bucket.blob(f"roshaket/videos/{filename}")
+    blob.cache_control = "public, max-age=31536000"
+    content = await file.read()
+    if not content:
+        raise HTTPException(status_code=400, detail="Empty video file")
+    blob.upload_from_string(content, content_type="video/mp4")
+    service_base = os.environ.get("PUBLIC_SERVICE_URL", "").rstrip("/")
+    video_url = f"{service_base}/media/{filename}" if service_base else blob.public_url
+    try:
+        blob.make_public()
+        video_url = blob.public_url
+    except Exception:
+        pass
+
+    idx = read_weekly_news_index()
+    idx[str(weekNum)] = {
+        "weekNum": weekNum,
+        "title": title.strip() or f"מהדורת שבוע {weekNum}",
+        "duration": duration.strip(),
+        "videoUrl": video_url,
+        "filename": filename,
+        "updatedAt": ts,
+    }
+    write_weekly_news_index(idx)
+    return {"ok": True, "edition": idx[str(weekNum)], "editions": idx}
 
 
 @app.get("/media/{filename}")
