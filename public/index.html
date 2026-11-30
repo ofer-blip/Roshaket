@@ -3901,7 +3901,7 @@ window.addEventListener('DOMContentLoaded', () => {
                         <div style="padding: 10px 14px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; font-size: 12px; color: #475569;">
                             <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
                                 <div style="font-weight: 800; color: #1e1b4b; font-size: 13.5px;" id="menuUserDisplayName">משתמש מחובר</div>
-                                <span style="font-size: 10.5px; font-weight: 700; color: #4338ca; background: #eef2ff; padding: 2px 7px; border-radius: 999px;">v104</span>
+                                <span style="font-size: 10.5px; font-weight: 700; color: #4338ca; background: #eef2ff; padding: 2px 7px; border-radius: 999px;">v105</span>
                             </div>
                             <div style="font-size: 11.5px; color: #64748b; direction: ltr; text-align: right; word-break: break-all;" id="menuUserEmail"></div>
                         </div>
@@ -5498,7 +5498,6 @@ function render() {
                     <div>
                         <div style="font-weight: 800; font-size: 17px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
                             <span>שבוע ${w.weekNum}</span>
-                            ${renderWeeklyNewsButton(w.weekNum)}
                             ${isPastWeek && missingInPastUrgent > 0 ? `
                                 <span class="missing-tasks-dot">
                                     <span class="red-circle-dot"></span>
@@ -5513,6 +5512,7 @@ function render() {
                     ${w.modeC1}
                 </div>
             </div>
+            ${renderWeeklyNewsBanner(w.weekNum)}
             <div class="tasks-container">
                 ${matchingTasks.map(t => renderTaskCardHtml(t)).join('')}
             </div>
@@ -6819,7 +6819,7 @@ if ('serviceWorker' in navigator) {
             .then(reg => {
                 swRegistration = reg;
                 reg.update();
-                console.log('Roshaket SW v104 Registered!', reg);
+                console.log('Roshaket SW v105 Registered!', reg);
             })
             .catch(err => console.log('SW Registration failed: ', err));
     });
@@ -8165,7 +8165,25 @@ try {
 function renderWeeklyNewsButton(weekNum) {
     const ed = weeklyNewsIndex && weeklyNewsIndex[String(weekNum)];
     if (!ed || !ed.videoUrl) return '';
-    return `<button type="button" class="portfolio-direct-pill" style="background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); color: #ffffff; border: none; box-shadow: 0 3px 10px rgba(79,70,229,0.28); font-size: 12px; padding: 4px 11px;" onclick="event.stopPropagation(); openWeeklyNewsModal(${weekNum})" title="צפה במהדורת החדשות השבועית">📺 מהדורת שבוע ${weekNum}</button>`;
+    return `<button type="button" class="portfolio-direct-pill" style="background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); color: #ffffff; border: none; box-shadow: 0 3px 10px rgba(79,70,229,0.28); font-size: 12.5px; font-weight: 800; padding: 5px 13px; min-height: 32px;" onclick="event.stopPropagation(); openWeeklyNewsModal(${weekNum})" title="צפה בסרטון סיכום שבוע ${weekNum}">🎬 צפה במהדורת שבוע ${weekNum} ▶</button>`;
+}
+
+function renderWeeklyNewsBanner(weekNum) {
+    const ed = weeklyNewsIndex && weeklyNewsIndex[String(weekNum)];
+    if (!ed || !ed.videoUrl) return '';
+    const durBadge = ed.duration ? ` (${escapeHtml(ed.duration)})` : '';
+    return `
+        <button type="button" onclick="event.stopPropagation(); openWeeklyNewsModal(${weekNum})" style="width: 100%; margin: 2px 0 14px; padding: 11px 16px; min-height: 46px; border-radius: 14px; border: none; background: linear-gradient(135deg, #4338ca 0%, #7c3aed 100%); color: #ffffff; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; box-shadow: 0 6px 18px rgba(79, 70, 229, 0.25); font-family: inherit; text-align: right;">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <span style="font-size: 20px; line-height: 1;">🎬</span>
+                <div>
+                    <div style="font-size: 14.5px; font-weight: 800; line-height: 1.25;">סרטון מהדורת החדשות – שבוע ${weekNum}${durBadge}</div>
+                    <div style="font-size: 12px; font-weight: 600; color: #e0e7ff; margin-top: 2px;">כל הסיכומים, המשימות והדדליינים בדקה אחת</div>
+                </div>
+            </div>
+            <span style="background: #ffffff; color: #4338ca; font-size: 12.5px; font-weight: 900; padding: 6px 14px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.12);">▶ צפה עכשיו</span>
+        </button>
+    `;
 }
 
 async function syncWeeklyNewsFromServer() {
