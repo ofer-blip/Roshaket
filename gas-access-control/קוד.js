@@ -143,12 +143,15 @@ function doGet(e) {
         if (rowEmail === email) {
           let doneTasks = [];
           let userNotes = {};
+          let skippedTasks = [];
           try { doneTasks = JSON.parse(data[i][2] || '[]'); } catch (err) {}
           try { userNotes = JSON.parse(data[i][3] || '{}'); } catch (err) {}
+          try { skippedTasks = JSON.parse(data[i][5] || '[]'); } catch (err) {}
           return createJsonResponse({
             status: 'found',
             updatedAt: data[i][1] || '',
             doneTasks: Array.isArray(doneTasks) ? doneTasks : [],
+            skippedTasks: Array.isArray(skippedTasks) ? skippedTasks : [],
             userNotes: (userNotes && typeof userNotes === 'object') ? userNotes : {},
             userName: data[i][4] || ''
           });
@@ -301,13 +304,14 @@ function doPost(e) {
     let stateSheet = ss.getSheetByName('מצב משתמשים');
     if (!stateSheet) {
       stateSheet = ss.insertSheet('מצב משתמשים');
-      stateSheet.appendRow(['אימייל', 'עודכן לאחרונה', 'משימות שבוצעו', 'הערות אישיות', 'שם תצוגה']);
-      stateSheet.getRange(1, 1, 1, 5).setFontWeight('bold').setBackground('#E0E7FF');
+      stateSheet.appendRow(['אימייל', 'עודכן לאחרונה', 'משימות שבוצעו', 'הערות אישיות', 'שם תצוגה', 'משימות שלא הושלמו']);
+      stateSheet.getRange(1, 1, 1, 6).setFontWeight('bold').setBackground('#E0E7FF');
       stateSheet.setFrozenRows(1);
     }
 
     const nowStr = Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'yyyy-MM-dd HH:mm:ss');
     const tasksJson = JSON.stringify(Array.isArray(body.doneTasks) ? body.doneTasks : []);
+    const skippedJson = JSON.stringify(Array.isArray(body.skippedTasks) ? body.skippedTasks : []);
     const notesJson = JSON.stringify((body.userNotes && typeof body.userNotes === 'object') ? body.userNotes : {});
     const userName = (body.userName || '').toString().trim();
 
@@ -322,9 +326,9 @@ function doPost(e) {
     }
 
     if (existingRow > 0) {
-      stateSheet.getRange(existingRow, 2, 1, 4).setValues([[nowStr, tasksJson, notesJson, userName]]);
+      stateSheet.getRange(existingRow, 2, 1, 5).setValues([[nowStr, tasksJson, notesJson, userName, skippedJson]]);
     } else {
-      stateSheet.appendRow([email, nowStr, tasksJson, notesJson, userName]);
+      stateSheet.appendRow([email, nowStr, tasksJson, notesJson, userName, skippedJson]);
     }
 
     return createJsonResponse({ status: 'saved', updatedAt: nowStr });

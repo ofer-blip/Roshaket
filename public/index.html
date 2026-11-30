@@ -35,7 +35,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     
     <!-- Google Identity Services (GIS) & GAPI + Confetti -->
-    <script src="https://accounts.google.com/gsi/client" async defer>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script>
 // ==========================================
 // PWA INSTALLATION ENGINE (Chrome/Android + iOS) - v69
 // ==========================================
@@ -428,6 +429,248 @@ window.addEventListener('DOMContentLoaded', () => {
         .badge-mor { background: var(--c-mor-bg); color: var(--c-mor-text); border-color: var(--c-mor-border); }
         .badge-wassel { background: var(--c-wassel-bg); color: var(--c-wassel-text); border-color: var(--c-wassel-border); }
         .badge-levy { background: var(--c-levy-bg); color: var(--c-levy-text); border-color: var(--c-levy-border); }
+
+        /* Open Meetings Section (יעקב ואריק) */
+        .open-meetings-card {
+            background: #ffffff;
+            border-radius: 18px;
+            border: 1.5px solid #fed7aa;
+            margin-bottom: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(249, 115, 22, 0.08);
+            transition: all 0.25s ease;
+        }
+
+        .open-meetings-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            cursor: pointer;
+            background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+            border-bottom: 1px solid #fed7aa;
+            user-select: none;
+        }
+
+        .open-meetings-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .open-meetings-icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: #ea580c;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 10px rgba(234, 88, 12, 0.25);
+            flex-shrink: 0;
+        }
+
+        .open-meetings-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: #7c2d12;
+            letter-spacing: -0.2px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .open-meetings-badge-new {
+            background: #ea580c;
+            color: #ffffff;
+            font-size: 11.5px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 999px;
+            letter-spacing: 0.2px;
+        }
+
+        .open-meetings-body {
+            display: none;
+            padding: 18px 20px;
+            background: #ffffff;
+        }
+
+        .open-meetings-card.open .open-meetings-body {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .meeting-entry-card {
+            background: #fffaf5;
+            border: 1.5px solid #ffedd5;
+            border-radius: 16px;
+            padding: 16px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .meeting-entry-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .meeting-entry-date {
+            font-size: 12px;
+            font-weight: 700;
+            color: #c2410c;
+            background: #ffedd5;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .meeting-entry-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #9a3412;
+            line-height: 1.35;
+        }
+
+        .meeting-entry-teaser {
+            font-size: 14.5px;
+            color: #334155;
+            line-height: 1.6;
+            font-weight: 600;
+        }
+
+        .meeting-curiosity-expand {
+            display: none;
+            background: #ffffff;
+            border: 1px solid #fed7aa;
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin-top: 8px;
+            font-size: 14px;
+            color: #1e293b;
+            line-height: 1.7;
+        }
+
+        .story-block {
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px dashed #fed7aa;
+        }
+        .story-block:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .story-headline {
+            font-weight: 800;
+            color: #9a3412;
+            font-size: 15px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .story-takeaway {
+            display: inline-block;
+            background: #fff7ed;
+            color: #c2410c;
+            border: 1px solid #fed7aa;
+            border-radius: 8px;
+            padding: 4px 10px;
+            font-size: 12.5px;
+            font-weight: 800;
+            margin-top: 6px;
+        }
+
+        .meeting-audio-box {
+            background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+            border: 1.5px solid #fdba74;
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .meeting-audio-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 800;
+            color: #9a3412;
+            font-size: 13.5px;
+        }
+
+        .meeting-audio-player {
+            width: 100%;
+            height: 38px;
+            border-radius: 999px;
+            outline: none;
+        }
+
+        .meeting-curiosity-expand.open {
+            display: block;
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        .meeting-actions-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 4px;
+        }
+
+        .btn-meeting-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1.5px solid transparent;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            font-family: inherit;
+        }
+
+        .btn-meeting-curious {
+            background: #fff7ed;
+            color: #c2410c;
+            border-color: #fdba74;
+        }
+        .btn-meeting-curious:hover {
+            background: #ffedd5;
+            border-color: #fb923c;
+        }
+
+        .btn-meeting-link {
+            background: #f8fafc;
+            color: #475569;
+            border-color: #cbd5e1;
+        }
+        .btn-meeting-link:hover {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .btn-meeting-podcast {
+            background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(234, 88, 12, 0.25);
+        }
 
         /* Stats Grid */
         .stats-grid {
@@ -3501,6 +3744,11 @@ window.addEventListener('DOMContentLoaded', () => {
 }
 
 
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
 /* --- Learning Log Specific Styling --- */
 .task-item-learning-log {
     border-right: 4px solid #a855f7 !important;
@@ -3653,7 +3901,7 @@ window.addEventListener('DOMContentLoaded', () => {
                         <div style="padding: 10px 14px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; font-size: 12px; color: #475569;">
                             <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
                                 <div style="font-weight: 800; color: #1e1b4b; font-size: 13.5px;" id="menuUserDisplayName">משתמש מחובר</div>
-                                <span style="font-size: 10.5px; font-weight: 700; color: #4338ca; background: #eef2ff; padding: 2px 7px; border-radius: 999px;">v100</span>
+                                <span style="font-size: 10.5px; font-weight: 700; color: #4338ca; background: #eef2ff; padding: 2px 7px; border-radius: 999px;">v102</span>
                             </div>
                             <div style="font-size: 11.5px; color: #64748b; direction: ltr; text-align: right; word-break: break-all;" id="menuUserEmail"></div>
                         </div>
@@ -3762,6 +4010,123 @@ window.addEventListener('DOMContentLoaded', () => {
             </div>
         </div>
         <div class="tap-icon-pill" title="לחץ לפתיחה"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 6.5a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="6.5" r="1.6" fill="currentColor" stroke="none"/><path d="M10.5 13V7.5a1.5 1.5 0 0 1 3 0V12h1.5a1.5 1.5 0 0 1 1.5 1.5v.5h1a1.5 1.5 0 0 1 1.5 1.5v3a4 4 0 0 1-4 4h-4.5a4 4 0 0 1-3.4-1.9L5.2 17a1.4 1.4 0 0 1 2-1.8L10.5 17V13z"/></svg></div>
+    </div>
+
+    <!-- 1.5 Open Meetings Accordion (יעקב הכט ואריק · תוכנית המהפכה) -->
+    <div class="open-meetings-card" id="openMeetingsCard">
+        <div class="open-meetings-header" onclick="toggleOpenMeetingsAccordion()">
+            <div class="open-meetings-title-wrap">
+                <div class="open-meetings-icon-box">🔥</div>
+                <div>
+                    <div class="open-meetings-title">
+                        <span>פגישות פתוחות · יעקב ואריק</span>
+                    </div>
+                    <div style="font-size: 15px; color: #9a3412; font-weight: 700; margin-top: 4px; line-height: 1.4;">
+                        הקוסם מתל אביב ומודל הנבחרות • איך מייצרים מהפכה ב-0 תקציב?
+                    </div>
+                </div>
+            </div>
+            <div class="tap-icon-pill-light" id="openMeetingsTapIcon" title="לחץ לפתיחה/סגירה"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 6.5a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="6.5" r="1.6" fill="currentColor" stroke="none"/><path d="M10.5 13V7.5a1.5 1.5 0 0 1 3 0V12h1.5a1.5 1.5 0 0 1 1.5 1.5v.5h1a1.5 1.5 0 0 1 1.5 1.5v3a4 4 0 0 1-4 4h-4.5a4 4 0 0 1-3.4-1.9L5.2 17a1.4 1.4 0 0 1 2-1.8L10.5 17V13z"/></svg></div>
+        </div>
+        <div class="open-meetings-body" id="openMeetingsBodyContainer">
+            <!-- Dynamically populated or rendered -->
+            <div class="meeting-entry-card">
+                <div class="meeting-entry-top">
+                    <span class="meeting-entry-date">יום א', 22.11.2026 · זום</span>
+                    <span style="font-size: 12px; font-weight: 800; color: #ea580c; background: #fff7ed; padding: 2px 8px; border-radius: 999px; border: 1px solid #fed7aa;">פרדיגמת הרשת</span>
+                </div>
+                <div class="meeting-entry-title">
+                    "הקוסם מתל אביב" והחלום שאף אחד לא דיבר עליו
+                </div>
+                <div class="meeting-entry-teaser">
+                    איך מודל שגרם לתלמידים ללמד תלמידים לבגרות בחינם נמחק ביום אחד? ולמה שני אנשים עם אותו חלום בדיוק יכולים להיפגש – ולצאת מהחדר בלי לדעת את זה?
+                </div>
+                
+                <!-- Expandable Deep-Dive Curiosity Layer (Story-Driven) -->
+                <div class="meeting-curiosity-expand" id="curiosity_22_11">
+                    
+                    <div class="story-block">
+                        <div class="story-headline">
+                            <span>☕</span>
+                            <span>הדייט הגרוע של ליאת ומנהל בית הספר</span>
+                        </div>
+                        <p style="margin: 0; color: #334155;">
+                            יעקב ידע שלשניהם בוער בדיוק אותו חזון: למידה שיוצאת מכותלי בית הספר אל העולם האמיתי (מודל <em>Big Picture</em>). הוא חיבר ביניהם בעיניים בורקות. אבל כששני אנשים פוגשים מנהל בכיר, הפחד משתק: במקום לחלוק את התשוקה, הם ישבו שעה שלמה ודיברו בנימוס על תקציבים, מחקרים וטפסים. הם יצאו מהחדר בלי לדעת שהם שותפים לאותו חלום.
+                        </p>
+                        <div class="story-takeaway">
+                            🔑 הלקח: כשמגיעים לרתום מישהו, לא באים עם פתרון סגור ובירוקרטיה — באים עם שאלה פתוחה.
+                        </div>
+                    </div>
+
+                    <div class="story-block">
+                        <div class="story-headline">
+                            <span>🎩</span>
+                            <span>איך תלמידי טבריה העלימו את "הקוסם מתל אביב"?</span>
+                        </div>
+                        <p style="margin: 0; color: #334155;">
+                            עיריית טבריה שפכה הון עתק על מומחים חיצוניים שלקחו את תלמידי י"ב חודשיים לפני הבגרות כדי "להציל את הציונים". כשנגמר הכסף, יעקב הציע רעיון שנשמע אז כהזיה: <em>תלמידים ילמדו תלמידים לבגרות בהיסטוריה</em>. התוצאות ריסקו את כל השיאים והתרחבו ל-500 כיתות מתמטיקה 5 יח"ל ברחבי הארץ. כולם חגגו.
+                        </p>
+                        <div class="story-takeaway">
+                            ⚡ מהפכה אמיתית: לא לשפוך עוד תקציב על הפירמידה, אלא להפוך את הצרכנים לספקים (יותר ב-0 משאבים).
+                        </div>
+                    </div>
+
+                    <div class="story-block">
+                        <div class="story-headline">
+                            <span>🏛️</span>
+                            <span>החרב של ראש העיר והסוד של חדרה</span>
+                        </div>
+                        <p style="margin: 0; color: #334155;">
+                            ואז הגיע השבר: ראש עיר חדש נבחר בטבריה, ושר חינוך חדש נכנס למשרד — ובמחי יד אחת כל הפרויקט המפואר נמחק כאילו לא היה. למה? כי הפירמידה מזהה רשת עצמאית כאיום ומוחקת אותה ברגע שה"משוגע לדבר" זז. איך הדמוקרטי בחדרה שרד כבר 6 דורות של מנהלים? פשוט מאוד: הם יצרו "פורום מנהלים לדורותיהם" שמגבה ומגן על המנהל התורן מול לחצים מבחוץ.
+                        </p>
+                        <div class="story-takeaway">
+                            🛡️ שרידות: אל תבנה מיזם שחי על הכריזמה שלך — בנה רשת עמיתים שתשמור עליו כשתלך.
+                        </div>
+                    </div>
+
+                    <div class="story-block">
+                        <div class="story-headline">
+                            <span>🚶‍♂️</span>
+                            <span>מסיבת הרחוב ואיך "הולכים באוויר"</span>
+                        </div>
+                        <p style="margin: 0; color: #334155;">
+                            אם תרצו לארגן מסיבת רחוב שכונתית דרך העירייה, תצטרכו אישורי משטרה, ביטוח ותקציב — ותתייאשו תוך שבוע. אבל אם תוציאו שולחן קטן לרחוב, שתי קערות במבה ורמקול קטן עם מוזיקה? השכן ממול ירוץ להביא שתייה, ההיא מלמעלה תוריד כיסאות, והמסיבה תיוולד מעצמה. המשאבים לעולם לא מחכים באקסל — הם נשאבים לתוך התנועה ברגע שעושים את הצעד הראשון.
+                        </p>
+                        <div class="story-takeaway">
+                            🚀 לפעולה מחר: לא לחכות לאישורים ולתקציב. להוציא את שולחן הבמבה של המיזם לרחוב.
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Native In-App Audio Player for the Podcast -->
+                <div class="meeting-audio-box">
+                    <div class="meeting-audio-header">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <span style="font-size: 20px;">🎧</span>
+                            <span>פודקאסט המפגש: איך מודל הנבחרות החליף את הפירמידה?</span>
+                        </div>
+                        <span style="font-size: 11.5px; background: #ea580c; color: white; padding: 2px 7px; border-radius: 999px;">15 דק' בנסיעה</span>
+                    </div>
+                    <audio class="meeting-audio-player" controls preload="metadata">
+                        <source src="audio/%D7%90%D7%99%D7%9A_%D7%9E%D7%95%D7%93%D7%9C_%D7%94%D7%A0%D7%91%D7%97%D7%A8%D7%95%D7%AA_%D7%9E%D7%98%D7%91%D7%A8%D7%99%D7%94_%D7%94%D7%97%D7%9C%D7%99%D7%A3_%D7%90%D7%AA_%D7%94%D7%A4%D7%99%D7%A8%D7%9E%D7%99%D7%93%D7%94.m4a" type="audio/mp4">
+                        דפדפן זה אינו תומך בניגון אודיו.
+                    </audio>
+                </div>
+
+                <div class="meeting-actions-row">
+                    <button type="button" class="btn-meeting-pill btn-meeting-curious" onclick="toggleMeetingCuriosity('curiosity_22_11', this)">
+                        <span>📖</span>
+                        <span>סיקרן אותי (הרחבה)</span>
+                    </button>
+                    <a href="https://claude.ai/artifact/49zVVvcur9wrMebdSpi8Gp#insights" target="_blank" rel="noopener noreferrer" class="btn-meeting-pill btn-meeting-link">
+                        <span>🌐</span>
+                        <span>20 סימני הדרך · האתר של יעקב</span>
+                        <span style="font-size: 11px;">↗</span>
+                    </a>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- 2. Collapsible Accordion: Courses & Academic Year Curriculum (Cohort D) -->
@@ -4533,6 +4898,30 @@ window.addEventListener('DOMContentLoaded', () => {
 </div>
 
 <script>
+// Open Meetings Logic (יעקב ואריק)
+function toggleOpenMeetingsAccordion() {
+    const card = document.getElementById('openMeetingsCard');
+    if (!card) return;
+    const isOpen = card.classList.toggle('open');
+    const icon = document.getElementById('openMeetingsTapIcon');
+    if (icon) {
+        icon.innerHTML = isOpen 
+            ? '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>'
+            : '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 6.5a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="6.5" r="1.6" fill="currentColor" stroke="none"/><path d="M10.5 13V7.5a1.5 1.5 0 0 1 3 0V12h1.5a1.5 1.5 0 0 1 1.5 1.5v.5h1a1.5 1.5 0 0 1 1.5 1.5v3a4 4 0 0 1-4 4h-4.5a4 4 0 0 1-3.4-1.9L5.2 17a1.4 1.4 0 0 1 2-1.8L10.5 17V13z"/></svg>';
+    }
+}
+
+function toggleMeetingCuriosity(id, btn) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const isOpen = el.classList.toggle('open');
+    if (btn) {
+        btn.innerHTML = isOpen
+            ? '<span>📕</span><span>סגור הרחבה</span>'
+            : '<span>📖</span><span>סיקרן אותי (הרחבה)</span>';
+    }
+}
+
 const PRIMARY_ADMIN_EMAIL = 'saritofer.k@gmail.com';
 
 // Google OAuth & Calendar API Configuration
@@ -4643,7 +5032,7 @@ const semesterSchedule = [
         modeC1: "💻 מרחוק (דיגיטלי)",
         modeClass: "mode-zoom",
         tasks: [
-            { id: "w6_c1", courseKey: "mor", course: "הערכת תוכניות – מור", courseClass: "task-mor", emoji: "🟣", title: "🎯 הגשה: פרויקט סיום – שלב א' (15% מהציון)", desc: "הצעה ראשונית לתוכנית ההערכה: תיאור המיזם, בחירת מודל ושאלות הערכה.", weight: "15% מהציון", tagType: "tag-weight" },
+            { id: "w6_c1", courseKey: "mor", course: "הערכת תוכניות – מור", courseClass: "task-mor", emoji: "🟣", title: "מפגש 6 (זום): קצת סדר – מפת מושגים", desc: "<strong>2026:</strong> השתמשו ב<a href=\"https://moodle2.beitberl.ac.il/mod/page/view.php?id=1591759\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"event.stopPropagation()\" style=\"color:#4338ca;text-decoration:underline;font-weight:700;\">אפליקציית מפת המושגים</a> כדי למפות את המושגים שנגענו בהם עד עכשיו ולקשר אותם למיזם שלכם, והגישו את המפה ב<a href=\"https://moodle2.beitberl.ac.il/mod/assign/view.php?id=1577392\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"event.stopPropagation()\" style=\"color:#4338ca;text-decoration:underline;font-weight:700;\">מטלת הרחבת מפת המושגים</a> (נפתח: 23.11.2026 | מסתיים: 28.11.2026).<br><strong>2025 (עזר):</strong> היעזרו ב<a href=\"https://gemini.google.com/customize/skills/d/1wPDAjww0N3R1QISXtZu7G6YpPo3bmwoh?usp=sharing\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"event.stopPropagation()\" style=\"color:#4338ca;text-decoration:underline;font-weight:700;\">אינה</a> לבניית רשימת מושגים, הגדרות וקשרים (היסטוריה, תיאוריה ופרקטיקה של הערכת מיזמים חינוכיים), בקשו ייצוא JSON (שמירה כקובץ טקסט פשוט – לא וורד), וצרו מפה ויזואלית ב<a href=\"https://gemini.google.com/share/cb337b8b7485\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"event.stopPropagation()\" style=\"color:#4338ca;text-decoration:underline;font-weight:700;\">בונה המפות</a> · <a href=\"https://moodle2.beitberl.ac.il/course/section.php?id=712099\" target=\"_blank\" rel=\"noopener noreferrer\" onclick=\"event.stopPropagation()\" style=\"color:#4338ca;text-decoration:underline;font-weight:700;\">דף המפגש במודל ↗</a>", weight: "🎯 הגשה במודל (עד 28.11)", tagType: "tag-weight" },
             { id: "w6_c1_log", courseKey: "mor", course: "הערכת תוכניות – מור", courseClass: "task-mor", emoji: "📝", title: "יומן למידה: רישום על הלוח (שיעור 6)", desc: "תיעוד רפלקטיבי שבועי של תובנות, שאלות וחוויות מהשיעור בלוח השיתופי של מור.", weight: "חובת יומן למידה", tagType: "tag-deliverable" },
             { id: "w6_c2", courseKey: "wassel", course: "פיתוח חדשנות – ואסל", courseClass: "task-wassel", emoji: "🔵", title: "שיעור 6 (א-סינכרוני): קורס MOOC בקמפוס IL – חיבור עקרונות פדגוגיים למיזם", desc: "בחירת יחידה מותאמת (PBL ולמידת חקר / פדגוגיה משחקית / פדגוגיה ביקורתית) והעלאת מענה לפורום המודל.", weight: "משימה בפורום המודל", tagType: "tag-deliverable" },
             { id: "w6_c3", courseKey: "levy", course: "סוגיות בהערכה – לוי-ורד", courseClass: "task-levy", emoji: "🟢", title: "שיעור 6: מבט-על: מערכת החינוך בישראל ובעולם + רפלקציה", desc: "קריאת האטי ('מה עובד בחינוך'), תחקיר פינלנד-ישראל, ראיונות עם מרים בן-פרץ ושלייכר (OECD) וכתיבת רפלקציה בקיר השיתופי עד 01.12 (ללא AI).", weight: "30% מהציון (-3 נק' אי-פרסום)", tagType: "tag-penalty" }
@@ -6280,6 +6669,10 @@ async function syncSingleTaskToGoogle(taskId, isDone) {
         if (directPatch.ok) {
             showToast(syncToastMsg);
             return;
+        } else if (directPatch.status === 401) {
+            googleAccessToken = null;
+            showToast('ℹ️ הסימון נשמר! פג תוקף החיבור ליומן גוגל');
+            return;
         }
 
         // If not found by deterministic ID, query event by title to avoid duplicate
@@ -6288,8 +6681,8 @@ async function syncSingleTaskToGoogle(taskId, isDone) {
         });
         if (!listRes.ok) {
             if (listRes.status === 401) {
-                handleLogoutClick();
-                showToast('פג תוקף החיבור לגוגל');
+                googleAccessToken = null;
+                showToast('ℹ️ הסימון נשמר! פג תוקף החיבור ליומן גוגל (ניתן לסנכרן מחדש מהתפריט)');
             }
             return;
         }
@@ -6420,11 +6813,11 @@ if ('serviceWorker' in navigator) {
     });
 
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=100', { updateViaCache: 'none' })
+        navigator.serviceWorker.register('./sw.js?v=101', { updateViaCache: 'none' })
             .then(reg => {
                 swRegistration = reg;
                 reg.update();
-                console.log('Roshaket SW v94 Registered!', reg);
+                console.log('Roshaket SW v102 Registered!', reg);
             })
             .catch(err => console.log('SW Registration failed: ', err));
     });
