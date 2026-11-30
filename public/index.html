@@ -3901,7 +3901,7 @@ window.addEventListener('DOMContentLoaded', () => {
                         <div style="padding: 10px 14px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; font-size: 12px; color: #475569;">
                             <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
                                 <div style="font-weight: 800; color: #1e1b4b; font-size: 13.5px;" id="menuUserDisplayName">משתמש מחובר</div>
-                                <span style="font-size: 10.5px; font-weight: 700; color: #4338ca; background: #eef2ff; padding: 2px 7px; border-radius: 999px;">v102</span>
+                                <span style="font-size: 10.5px; font-weight: 700; color: #4338ca; background: #eef2ff; padding: 2px 7px; border-radius: 999px;">v103</span>
                             </div>
                             <div style="font-size: 11.5px; color: #64748b; direction: ltr; text-align: right; word-break: break-all;" id="menuUserEmail"></div>
                         </div>
@@ -5044,7 +5044,7 @@ const semesterSchedule = [
         modeC1: "🏛️ בקמפוס (לפני חופשת חנוכה 06.12)",
         modeClass: "mode-campus",
         tasks: [
-            { id: "w7_c1", courseKey: "mor", course: "הערכת תוכניות – מור", courseClass: "task-mor", emoji: "🟣", title: "🎯 הגשה: פרויקט סיום – שלב ב' משוב עמיתים (10%)", desc: "מתן משוב עמיתים מעמיק ומובנה להצעה הראשונית (שלב א') של עמית/ה.", weight: "10% מהציון", tagType: "tag-weight" },
+            { id: "w7_c1", courseKey: "mor", course: "הערכת תוכניות – מור", courseClass: "task-mor", emoji: "🟣", title: "🎯 מפגש 7: טיוטה ראשונה לתוכנית הערכה + הערכת עמיתים", desc: "<strong>מטלת Workshop דו-שלבית במודל (על פני שבוע חנוכה):</strong><br>• <strong>שלב א' – הגשת הטיוטה (עד יום א' 06.12 ב-10:39):</strong> העלאת הצעה ראשונית לתוכנית הערכה למיזם (למה ומה מודדים, קריטריוני הצלחה SMART, כלי הערכה איכותניים/כמותניים והתייחסות לכל בעלי העניין). ניתן להיעזר ב-Skill או ב-NotebookLM שהוכנו במודל – או לכתוב עצמאית.<br>• <strong>שלב ב' – הערכת עמיתים (07.12 עד 13.12 ב-03:39):</strong> המודל משבץ אוטומטית בודקים – מתן משוב עמיתים מובנה כדי שכל אחד יקבל משוב משניים אחרים.", weight: "🎯 הגשה עד 06.12 | עמיתים עד 13.12", tagType: "tag-weight" },
             { id: "w7_c1_log", courseKey: "mor", course: "הערכת תוכניות – מור", courseClass: "task-mor", emoji: "📝", title: "יומן למידה: רישום על הלוח (שיעור 7)", desc: "תיעוד רפלקטיבי שבועי של תובנות, שאלות וחוויות מהשיעור בלוח השיתופי של מור.", weight: "חובת יומן למידה", tagType: "tag-deliverable" },
             { id: "w7_c2", courseKey: "wassel", course: "פיתוח חדשנות – ואסל", courseClass: "task-wassel", emoji: "🔵", title: "שיעור 7 (בקמפוס): התמודדות עם התנגדויות בשינויים", desc: "זיהוי והתגברות על חסמים, פער בין תכנון לביצוע, טעויות נפוצות ומחקרי ואסל 2024.", weight: "חומר רקע למפגש", tagType: "tag-deliverable" },
             { id: "w7_c2_portfolio", courseKey: "wassel", course: "פיתוח חדשנות – ואסל", courseClass: "task-wassel", emoji: "🔵", title: "📝 משימה לתלקיט: התמודדות עם התנגדויות וחסמים", desc: "חלק 3 בתלקיט (עד עמוד אחד): ניתוח התמודדות עם התנגדויות וחסמים שנתקלתם בהם או היערכות לחסמים עתידיים.", weight: "תלקיט (27.01)", tagType: "tag-deliverable" },
@@ -6817,7 +6817,7 @@ if ('serviceWorker' in navigator) {
             .then(reg => {
                 swRegistration = reg;
                 reg.update();
-                console.log('Roshaket SW v102 Registered!', reg);
+                console.log('Roshaket SW v103 Registered!', reg);
             })
             .catch(err => console.log('SW Registration failed: ', err));
     });
