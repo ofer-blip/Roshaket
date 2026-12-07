@@ -4961,8 +4961,11 @@ if (!googleAccessToken || googleAccessToken === 'undefined' || googleAccessToken
     localStorage.removeItem('roshaket_g_token');
 }
 
+// Demo Mode Flag (?demo=1) for clean public showcase without personal Beit Berl courses
+const IS_DEMO_MODE = new URLSearchParams(window.location.search).get('demo') === '1';
+
 // Master Semester Database with Lecturer Names
-const semesterSchedule = [
+let semesterSchedule = [
     {
         weekNum: 1,
         dateStr: "18.10.2026",
@@ -5129,9 +5132,172 @@ const semesterSchedule = [
     }
 ];
 
+if (IS_DEMO_MODE) {
+    const demoCourses = {
+        mor: { course: "חדשנות פדגוגית ו-AI", class: "task-mor", emoji: "🟣" },
+        wassel: { course: "הובלת שינוי חינוכי", class: "task-wassel", emoji: "🔵" },
+        levy: { course: "הערכה מעצבת", class: "task-levy", emoji: "🟢" }
+    };
+    const demoWeekTopics = [
+        ["מיפוי צרכים פדגוגיים וגבולות האתיקה", "ששת כובעי החשיבה בניהול שינוי", "מבוא להערכה מעצבת ומדדי הצלחה"],
+        ["אפיון פרסונה וצמצום עומס בכיתה", "תפקיד היוזם בצוות החינוכי", "משוב בונה ודיאלוג מקדם למידה"],
+        ["בניית מודל לוגי לתהליכי הוראה", "מודלים לינאריים להובלת שינוי מוסדי", "מנהיגות פדגוגית ואיסוף ראיות"],
+        ["שילוב עוזרי AI בהכנת מערכי שיעור", "למידה עצמית וניתוח מקרה בוחן", "סטנדרטים ואיכות בהערכה חלופית"],
+        ["מודל ה-CIPP להערכת תוכניות בית-ספריות", "מעגלי שינוי ופיתוח ארגוני", "מה מניע התמדה בשינוי חינוכי"],
+        ["מפות מושגים וחיבור תכנים בין-תחומיים", "פדגוגיה משחקית וחקר פעיל", "למידה השוואתית ממערכות חינוך בעולם"],
+        ["טיוטה ראשונה לתוכנית הערכה + משוב עמיתים", "התמודדות עם התנגדויות וחסמים בצוות", "ניהול החלטות מבוסס נתונים"],
+        ["פיתוח כלי הערכה כמותני לכיתה", "מודלים ממוקדי תוכן לאבחון ארגוני", "מיפוי תהליכי הוראה ולמידה"],
+        ["הגשת כלי הערכה מתוקף + רציונל", "פדגוגיה מתבוננת והוראה דיפרנציאלית", "מדדי רווחה ולמידה משמעותית"],
+        ["מערך איסוף נתונים ואתיקה חינוכית", "עבודת צוות ומנהיגות משותפת", "ערכים ומדידה בחינוך"],
+        ["משוב עמיתים מובנה על מערך ההערכה", "שילוב מיומנויות רגשיות-חברתיות (SEL)", "תנאים ללמידה משמעותית"],
+        ["דיוק סופי של תוכנית ההערכה", "הצגת יוזמות צוותיות (פיצ' חינוכי)", "כלי הערכה לרכזי הוראה ומנהלים"],
+        ["הגשה מסכמת של מערך ההערכה", "רפלקציה על ההצגה ומשוב עמיתים", "סיכום סמסטר ונייר עמדה"]
+    ];
+    const baseDates = [
+        "18.10.2026", "25.10.2026", "01.11.2026", "08.11.2026", "15.11.2026",
+        "22.11.2026", "29.11.2026", "13.12.2026", "20.12.2026", "27.12.2026",
+        "03.01.2027", "10.01.2027", "17.01.2027"
+    ];
+    const demoModes = [
+        { label: "🏛️ בקמפוס (פתיחת סמסטר)", cls: "mode-campus" },
+        { label: "💻 למידה מרחוק", cls: "mode-zoom" },
+        { label: "🏛️ בקמפוס", cls: "mode-campus" },
+        { label: "💻 סדנת זום", cls: "mode-zoom" },
+        { label: "🏛️ בקמפוס", cls: "mode-campus" },
+        { label: "💻 למידה דיגיטלית", cls: "mode-zoom" },
+        { label: "🏛️ בקמפוס", cls: "mode-campus" },
+        { label: "🏛️ בקמפוס", cls: "mode-campus" },
+        { label: "💻 למידה דיגיטלית", cls: "mode-zoom" },
+        { label: "🏛️ בקמפוס", cls: "mode-campus" },
+        { label: "🚌 למידה + סיור שטח", cls: "mode-tour" },
+        { label: "🏛️ בקמפוס", cls: "mode-campus" },
+        { label: "💻 מפגש סיכום", cls: "mode-zoom" }
+    ];
+
+    semesterSchedule = demoWeekTopics.map((topics, idx) => {
+        const w = idx + 1;
+        const tasks = [
+            {
+                id: `w${w}_c1`,
+                courseKey: "mor",
+                course: demoCourses.mor.course,
+                courseClass: demoCourses.mor.class,
+                emoji: demoCourses.mor.emoji,
+                title: `מפגש ${w}: ${topics[0]}`,
+                desc: `פעילות דמו לשבוע ${w} בקורס חדשנות פדגוגית ו-AI: תרגול מעשי, קריאת רקע והכנה לדיון.`,
+                weight: w === 9 || w === 10 || w === 13 ? "🎯 מטלת ציון" : "הכנה למפגש",
+                tagType: w === 9 || w === 10 || w === 13 ? "tag-weight" : "tag-deliverable"
+            },
+            {
+                id: `w${w}_c1_log`,
+                courseKey: "mor",
+                course: demoCourses.mor.course,
+                courseClass: demoCourses.mor.class,
+                emoji: "📝",
+                title: `יומן למידה: רפלקציה שבועית (מפגש ${w})`,
+                desc: "תיעוד קצר של תובנה מרכזית ושאלה להמשך בלוח הלמידה השיתופי.",
+                weight: "יומן למידה",
+                tagType: "tag-deliverable"
+            },
+            {
+                id: `w${w}_c2`,
+                courseKey: "wassel",
+                course: demoCourses.wassel.course,
+                courseClass: demoCourses.wassel.class,
+                emoji: demoCourses.wassel.emoji,
+                title: `שיעור ${w}: ${topics[1]}`,
+                desc: `תרגיל דמו בקורס הובלת שינוי חינוכי: יישום המודל על מקרה בוחן בית-ספרי.`,
+                weight: w === 12 || w === 13 ? "🎯 הצגה / הגשה" : "תרגול שבועי",
+                tagType: w === 12 || w === 13 ? "tag-weight" : "tag-deliverable"
+            },
+            {
+                id: `w${w}_c3`,
+                courseKey: "levy",
+                course: demoCourses.levy.course,
+                courseClass: demoCourses.levy.class,
+                emoji: demoCourses.levy.emoji,
+                title: `שיעור ${w}: ${topics[2]}`,
+                desc: `יחידה ${w} בהערכה מעצבת: תרגול קצר ורפלקציה שבועית.`,
+                weight: w === 13 ? "🎯 הגשה מסכמת" : "חובת שבוע",
+                tagType: w === 13 ? "tag-weight" : "tag-deliverable"
+            }
+        ];
+        if ([2, 5, 7, 8, 10, 11].includes(w)) {
+            tasks.splice(3, 0, {
+                id: `w${w}_c2_portfolio`,
+                courseKey: "wassel",
+                course: demoCourses.wassel.course,
+                courseClass: demoCourses.wassel.class,
+                emoji: "🔵",
+                title: `📝 תוצר לתיק העבודות: ${topics[1]}`,
+                desc: "תוצר מצטבר לתיק הקורס (עמוד אחד) — סיכום יישומי לשיפור תהליכים.",
+                weight: "תיק תוצרים",
+                tagType: "tag-deliverable"
+            });
+        }
+        return {
+            weekNum: w,
+            dateStr: baseDates[idx],
+            modeC1: demoModes[idx].label,
+            modeClass: demoModes[idx].cls,
+            tasks
+        };
+    });
+
+    if (!sessionStorage.getItem('roshaket_demo_initialized')) {
+        const preDone = [];
+        for (let i = 1; i <= 5; i++) {
+            preDone.push(`w${i}_c1`, `w${i}_c1_log`, `w${i}_c2`, `w${i}_c3`);
+        }
+        sessionStorage.setItem('roshaket_demo_done_tasks', JSON.stringify(preDone));
+        sessionStorage.setItem('roshaket_demo_initialized', '1');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const subtitle = document.querySelector('header .header-title p');
+        if (subtitle) {
+            subtitle.innerHTML = 'מצב דמו להתנסות חיה | ניהול סמסטר וקצב למידה | מבית <a href="https://ddialog.co.il" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">D-Dialog</a>';
+        }
+        const openMeetings = document.getElementById('openMeetingsCard');
+        if (openMeetings) openMeetings.style.display = 'none';
+
+        const whatsNewBanner = document.getElementById('whatsNewBubbleBanner');
+        if (whatsNewBanner) {
+            whatsNewBanner.style.cursor = 'default';
+            whatsNewBanner.onclick = null;
+            const titleEl = document.getElementById('whatsNewBubbleTitle');
+            if (titleEl) titleEl.textContent = '✨ מצב התנסות בדמו • ניתן לסמן משימות, לבדוק קצב אקדמי ולחקור את המערכת בחופשיות';
+            const actionsEl = document.getElementById('whatsNewBubbleActions');
+            if (actionsEl) actionsEl.innerHTML = '<span style="background:#eef2ff;color:#4338ca;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid #c7d2fe;">נתוני דמו נקיים</span>';
+        }
+
+        const filterLabels = {
+            mor: '🟣 חדשנות ו-AI',
+            wassel: '🔵 הובלת שינוי',
+            levy: '🟢 הערכה מעצבת'
+        };
+        Object.entries(filterLabels).forEach(([key, label]) => {
+            const btn = document.querySelector(`.filter-chip-mini[data-filter="${key}"]`);
+            if (btn) btn.textContent = label;
+        });
+
+        const badges = document.querySelectorAll('.curriculum-accordion-body .course-card-badge');
+        if (badges[0]) badges[0].innerHTML = '<span>🟣 חדשנות פדגוגית ו-AI</span><span style="font-size: 12px; font-weight: 600;">קורס דמו • סמסטר א׳</span>';
+        if (badges[1]) badges[1].innerHTML = '<span>🔵 הובלת שינוי חינוכי</span><span style="font-size: 12px; font-weight: 600;">תיק תוצרים מצטבר (דמו)</span>';
+        if (badges[2]) badges[2].innerHTML = '<span>🟢 הערכה מעצבת</span><span style="font-size: 12px; font-weight: 600;">רפלקציה שבועית + פרויקט מסכם</span>';
+
+        document.querySelectorAll('footer span').forEach(sp => {
+            if (sp.textContent.includes('בית ברל')) sp.textContent = 'מצב דמו להתנסות';
+        });
+        document.querySelectorAll('footer a').forEach(a => {
+            if (a.href.includes('d-dialog.co.il')) a.href = 'https://ddialog.co.il';
+        });
+    });
+}
+
 // State & LocalStorage
-// Default Mode: If user is connected to Google, load personal data; otherwise start in clean DEMO mode!
-let isUserLoggedIn = Boolean(googleAccessToken);
+// Default Mode: If user is connected to Google (and not in ?demo=1), load personal data; otherwise start in clean DEMO mode!
+let isUserLoggedIn = !IS_DEMO_MODE && Boolean(googleAccessToken);
 
 let doneTasks = isUserLoggedIn 
     ? JSON.parse(localStorage.getItem('roshaket_done_tasks') || '[]')
@@ -6889,7 +7055,11 @@ function openQuickStatusModal() {
     if (document.getElementById('modalPendingTasks')) document.getElementById('modalPendingTasks').innerText = pendVis;
 
     // Calculate per-course status
-    const courses = [
+    const courses = IS_DEMO_MODE ? [
+        { key: 'mor', name: 'חדשנות פדגוגית ו-AI', color: '#6d28d9', bg: '#ede9fe', classFilter: 'filter-mor' },
+        { key: 'wassel', name: 'הובלת שינוי חינוכי', color: '#1d4ed8', bg: '#dbeafe', classFilter: 'filter-wassel' },
+        { key: 'levy', name: 'הערכה מעצבת', color: '#047857', bg: '#d1fae5', classFilter: 'filter-levy' }
+    ] : [
         { key: 'mor', name: 'הערכת תוכניות (מור)', color: '#6d28d9', bg: '#ede9fe', classFilter: 'filter-mor' },
         { key: 'wassel', name: 'פיתוח חדשנות (ואסל)', color: '#1d4ed8', bg: '#dbeafe', classFilter: 'filter-wassel' },
         { key: 'levy', name: 'סוגיות בהערכה (לוי-ורד)', color: '#047857', bg: '#d1fae5', classFilter: 'filter-levy' }
@@ -7012,16 +7182,19 @@ function openQuickStatusModal() {
             if (!doneTasks.includes(`w${i}_c1_log`)) missingLogWeeks.push(i);
         }
 
+        const logTitle = IS_DEMO_MODE ? 'יומן הלמידה' : 'יומן הלמידה (מור)';
+        const portfolioTitle = IS_DEMO_MODE ? 'תיק התוצרים' : 'התלקיט (ואסל)';
+
         let logTextLine = '';
         if (missingLogWeeks.length === 0) {
-            logTextLine = `לגבי <strong>יומן הלמידה (מור)</strong>: מעודכן פיקס לשבוע ${currentW} (${logCompleted}/13 פורסמו בלוח).`;
+            logTextLine = `לגבי <strong>${logTitle}</strong>: מעודכן פיקס לשבוע ${currentW} (${logCompleted}/13 פורסמו בלוח).`;
         } else {
             const weeksStr = missingLogWeeks.map(w => `שבוע ${w}`).join(', ');
-            logTextLine = `לגבי <strong>יומן הלמידה (מור)</strong>: חסר פרסום בלוח ב-<strong>${weeksStr}</strong> (${logCompleted} מתוך ${expectedLogsUntilNow} עד כה).`;
+            logTextLine = `לגבי <strong>${logTitle}</strong>: חסר פרסום בלוח ב-<strong>${weeksStr}</strong> (${logCompleted} מתוך ${expectedLogsUntilNow} עד כה).`;
         }
 
         const portfolioCompleted = WASSEL_PORTFOLIO_TASKS.filter(t => getPortfolioStatus(t.taskId) === 'completed').length;
-        const portfolioTextLine = `מבחינת <strong>התלקיט (ואסל)</strong>: <strong>${portfolioCompleted} מתוך 6</strong> תוצרים מוכנים (יעד סופי: 27.01).`;
+        const portfolioTextLine = `מבחינת <strong>${portfolioTitle}</strong>: <strong>${portfolioCompleted} מתוך 6</strong> תוצרים מוכנים (יעד סופי: 27.01).`;
 
         bubbleTextEl.innerHTML = `
             <div style="margin-bottom: 6px;">${summaryMsg}</div>
@@ -7043,7 +7216,7 @@ function openQuickStatusModal() {
     pTr.innerHTML = `
         <td style="font-weight: 800; color: #0369a1;">
             <span class="course-mini-pill" style="background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; font-weight: 800;">
-                📁 תלקיט חדשנות (ואסל)
+                ${IS_DEMO_MODE ? '📁 תיק תוצרים מצטבר' : '📁 תלקיט חדשנות (ואסל)'}
             </span>
         </td>
         <td style="text-align: center;">
@@ -7072,7 +7245,7 @@ function openQuickStatusModal() {
     lTr.innerHTML = `
         <td style="font-weight: 800; color: #701a75;">
             <span class="course-mini-pill" style="background: #fae8ff; color: #701a75; border: 1px solid #f0abfc; font-weight: 800;">
-                📝 יומן למידה (מור)
+                ${IS_DEMO_MODE ? '📝 יומן למידה שבועי' : '📝 יומן למידה (מור)'}
             </span>
         </td>
         <td style="text-align: center;">
@@ -8884,6 +9057,12 @@ function dismissWhatsNewBubble(event) {
 }
 
 function updateWhatsNewUI() {
+    if (typeof IS_DEMO_MODE !== 'undefined' && IS_DEMO_MODE) {
+        const badge = document.getElementById('whatsNewBadgeCount');
+        if (badge) badge.style.display = 'none';
+        return;
+    }
+
     const allSummaries = loadAllLessonSummaries();
     const readIds = getReadSummaryIds();
     const unreadSummaries = allSummaries.filter(s => !readIds.includes(s.id));

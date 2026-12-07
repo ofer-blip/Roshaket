@@ -1,3 +1,4 @@
+import datetime
 import json
 import os
 import re
@@ -10,9 +11,12 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 TWIN_DIR = Path(r"C:\Users\User\.config\twin")
+TELEGRAM_ENV = Path(r"C:\Users\User\Desktop\D-Dialog\telegram_bot\.env")
+INDEX_HTML_PATH = Path(r"C:\Users\User\Desktop\D-Dialog\roshaket\public\index.html")
 AMBIENT_PATH = Path(r"C:\Users\User\Desktop\D-Dialog\roshaket\podcast-service\ambient_soft_bg.wav")
-DEFAULT_SUMMARIES_URL = "https://roshaket-podcast-engine-914327372720.europe-west1.run.app/summaries"
+API_BASE = "https://roshaket-podcast-engine-914327372720.europe-west1.run.app"
 OUT_DIR = Path(r"C:\Users\User\Desktop\D-Dialog\roshaket\סרטוני הדרכה")
+SEMESTER_START = datetime.date(2026, 10, 18)
 
 
 def load_env_file(path: Path) -> dict[str, str]:
@@ -26,6 +30,139 @@ def load_env_file(path: Path) -> dict[str, str]:
         k, v = line.split("=", 1)
         env[k.strip()] = v.strip().strip('"').strip("'")
     return env
+
+
+def get_current_academic_week(today: datetime.date | None = None) -> int:
+    today = today or datetime.date.today()
+    diff_days = (today - SEMESTER_START).days
+    if diff_days < 0:
+        return 0
+    return min(14, (diff_days // 7) + 1)
+
+
+def extract_week_tasks_from_html(week_num: int) -> list[dict]:
+    if not INDEX_HTML_PATH.exists():
+        return []
+    html_text = INDEX_HTML_PATH.read_text(encoding="utf-8")
+    pattern = re.compile(
+        rf"weekNum:\s*{week_num}\b.*?tasks:\s*\[(.*?)\]\s*\}}",
+        re.DOTALL,
+    )
+    m = pattern.search(html_text)
+    if not m:
+        return []
+    tasks_block = m.group(1)
+    tasks = []
+    for line in tasks_block.splitlines():
+        line = line.strip()
+        if not line.startswith("{"):
+            continue
+        course_m = re.search(r'course:\s*"([^"]+)"', line)
+        title_m = re.search(r'title:\s*"([^"]+)"', line)
+        desc_m = re.search(r'desc:\s*"([^"]+)"', line)
+        weight_m = re.search(r'weight:\s*"([^"]+)"', line)
+        if title_m:
+            clean_desc = re.sub(r"<[^>]+>", " ", desc_m.group(1) if desc_m else "")
+            clean_desc = re.sub(r"\s+", " ", clean_desc).strip()
+            tasks.append(
+                {
+                    "course": course_m.group(1) if course_m else "",
+                    "title": title_m.group(1),
+                    "desc": clean_desc[:260],
+                    "weight": weight_m.group(1) if weight_m else "",
+                }
+            )
+    return tasks
+
+
+def strip_html(text: str) -> str:
+    text = re.sub(r"<[^>]+>", " ", text or "")
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def generate_scenes_with_gemini(
+    week_num: int,
+    week_summaries: list[dict],
+    week_tasks: list[dict],
+    gemini_key: str,
+) -> list[dict]:
+    summaries_digest = []
+    for s in week_summaries:
+        summaries_digest.append(
+            {
+                "courseKey": s.get("courseKey"),
+                "title": s.get("title"),
+                "teaser": s.get("teaser"),
+                "rules": [strip_html(r)[:220] for r in (s.get("rules") or [])[:3]],
+                "concepts": [strip_html(c)[:260] for c in (s.get("concepts") or [])[:3]],
+            }
+        )
+
+    prompt = f"""אתה עורך וידאו חדשותי קצר (Reels / WhatsApp 9:16) עבור אפליקציית הסטודנטים "ראש-שקט" (תואר שני בחינוך).
+צור תסריט ומבנה סצנות JSON עבור מהדורת החדשות של שבוע {week_num}.
+
+נתוני השבוע מהאפליקציה:
+סיכומים שעלו לשבוע {week_num}:
+{json.dumps(summaries_digest, ensure_ascii=False, indent=2)}
+
+משימות ודדליינים מהלו"ז לשבוע {week_num}:
+{json.dumps(week_tasks, ensure_ascii=False, indent=2)}
+
+חוקי ברזל חובה:
+1. אורך כולל של כל הקריינות יחד: כ-50 עד 65 שניות (5 או 6 סצנות קצרות).
+2. הגייה בקריינות (narration):
+   - את שם האפליקציה כתוב בקריינות תמיד "רוֹ-שקט" (עם חיריק/חולם ומקף כדי שיבוטא RO-SHAKET). בטקסט על המסך כתוב "ראש-שקט".
+   - את המרצים בטא בקריינות: "דוקטור ישי מור", "דוקטור חאנין וָאסֶל", "דוקטור עדי לוי-ורד".
+   - שמות הקורסים המדויקים: "הערכת תוכניות" (mor), "פיתוח חדשנות" (wassel), "סוגיות בהערכה" (levy).
+   - מספרים ותאריכים בקריינות כתוב במילים ברורות בעברית (למשל "שישי בדצמבר" ולא "06.12").
+3. החזר **רק** מערך JSON תקין (ללא markdown) של סצנות במבנה הבא בדיוק:
+[
+  {{
+    "id": "intro",
+    "badge": "חדשות ראש-שקט",
+    "bg": "radial-gradient(circle at 50% 25%, #31102f 0%, #070b19 72%)",
+    "borderColor": "rgba(239, 35, 60, 0.6)",
+    "giantNum": "{week_num}",
+    "tagClass": "tag-news",
+    "courseTag": "🚀 מהדורת שבוע {week_num}",
+    "title": "כותרת קצרה עד 6 מילים",
+    "cards": [
+      {{"icon": "🟣", "numClass": "num-purple", "title": "שם קורס", "sub": "תקציר 4-6 מילים"}}
+    ],
+    "narration": "טקסט קריינות קצר בעברית טבעית...",
+    "captions": [
+      "כתובית קצרה 1 עם <span class=\\"hl\\">מילת מפתח</span>",
+      "כתובית קצרה 2 עם <span class=\\"hl\\">הדגשה</span>"
+    ]
+  }}
+]
+עבור סצנות הקורסים:
+- השתמש ב-tagClass: "tag-mor" (סגול, num-purple), "tag-wassel" (תכלת, num-cyan), או "tag-news" (אדום).
+- שמור על כרטיסים קצרים (עד 3 כרטיסים בסצנה, עד 8 מילים בכותרת כרטיס).
+- סיים בסצנת outro קצרה שמפנה ל-roshaket.web.app.
+"""
+
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={gemini_key}"
+    body = json.dumps(
+        {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0.4, "responseMimeType": "application/json"},
+        }
+    ).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=body,
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        res = json.loads(resp.read().decode("utf-8"))
+    raw_text = res["candidates"][0]["content"]["parts"][0]["text"].strip()
+    raw_text = re.sub(r"^```json\s*|\s*```$", "", raw_text, flags=re.MULTILINE).strip()
+    scenes = json.loads(raw_text)
+    if not isinstance(scenes, list) or len(scenes) < 3:
+        raise ValueError("Gemini returned invalid scenes structure")
+    return scenes
 
 
 def synthesize_elevenlabs(text: str, out_mp3: Path, api_key: str, voice_id: str, model_id: str) -> float:
@@ -73,7 +210,7 @@ def synthesize_elevenlabs(text: str, out_mp3: Path, api_key: str, voice_id: str,
     return float(probe.stdout.strip())
 
 
-def build_html(scenes: list[dict]) -> str:
+def build_html(scenes: list[dict], week_num: int) -> str:
     scenes_json = json.dumps(scenes, ensure_ascii=False)
     return f"""<!DOCTYPE html>
 <html lang="he" dir="rtl">
@@ -301,7 +438,7 @@ def build_html(scenes: list[dict]) -> str:
   <div class="grid-floor" id="gridFloor"></div>
   <div class="progress-bar-row" id="progressRow"></div>
   <div class="top-header">
-    <div class="brand-pill">🎓 ראש-שקט • מהדורת שבוע 7</div>
+    <div class="brand-pill">🎓 ראש-שקט • מהדורת שבוע {week_num}</div>
     <div class="live-badge" id="sceneTag">עדכון חי</div>
   </div>
   <div class="scene-body" id="sceneBody"></div>
@@ -312,7 +449,6 @@ def build_html(scenes: list[dict]) -> str:
 
 <script>
 const SCENES = {scenes_json};
-const TOTAL_DUR = SCENES.reduce((a, s) => a + s.duration, 0);
 
 function buildProgress() {{
   const row = document.getElementById('progressRow');
@@ -344,8 +480,8 @@ window.renderAt = function(t) {{
   }}
 
   const scene = SCENES[activeIdx];
-  document.getElementById('sceneTag').textContent = scene.badge;
-  document.getElementById('stage').style.background = scene.bg;
+  document.getElementById('sceneTag').textContent = scene.badge || 'עדכון';
+  document.getElementById('stage').style.background = scene.bg || 'radial-gradient(circle at 50% 22%, #172554 0%, #070b19 72%)';
   document.getElementById('gridFloor').style.backgroundPosition = `0px ${{(t * 45) % 48}}px`;
 
   const p = easeOutCubic(Math.min(1, localT / 0.55));
@@ -358,9 +494,9 @@ window.renderAt = function(t) {{
       const cp = easeOutCubic(Math.max(0, Math.min(1, (localT - 0.15 - idx * 0.22) / 0.45)));
       const cy = (1 - cp) * 24;
       return `<div class="item-card" style="opacity:${{cp}}; transform: translateY(${{cy}}px);">
-        <div class="item-num ${{c.numClass || 'num-purple'}}">${{c.icon}}</div>
+        <div class="item-num ${{c.numClass || 'num-purple'}}">${{c.icon || '•'}}</div>
         <div>
-          <div class="item-text-main">${{c.title}}</div>
+          <div class="item-text-main">${{c.title || ''}}</div>
           ${{c.sub ? `<div class="item-text-sub">${{c.sub}}</div>` : ''}}
         </div>
       </div>`;
@@ -387,15 +523,14 @@ window.renderAt = function(t) {{
   body.innerHTML = `
     ${{scene.giantNum ? `<div class="giant-num" style="opacity:${{p * 0.9}}; transform: scale(${{0.85 + 0.15 * p}});">${{scene.giantNum}}</div>` : ''}}
     <div class="hero-card" style="opacity:${{p}}; transform: translateY(${{yOffset}}px); border-color: ${{scene.borderColor || 'rgba(255,255,255,0.22)'}};">
-      <div class="course-tag ${{scene.tagClass}}">${{scene.courseTag}}</div>
-      <div class="scene-title">${{scene.title}}</div>
+      <div class="course-tag ${{scene.tagClass || 'tag-news'}}">${{scene.courseTag || ''}}</div>
+      <div class="scene-title">${{scene.title || ''}}</div>
       ${{cardsHtml}}
       ${{splitHtml}}
     </div>
   `;
 
-  // Subtitles: switch mid-scene if 2 captions provided
-  const caps = scene.captions;
+  const caps = scene.captions && scene.captions.length ? scene.captions : ['ראש-שקט'];
   const capIdx = Math.min(caps.length - 1, Math.floor((localT / scene.duration) * caps.length));
   document.getElementById('subtitlePill').innerHTML = caps[capIdx];
 }};
@@ -406,147 +541,59 @@ window.renderAt = function(t) {{
 
 
 def main():
-    week_num = 7
-    if len(sys.argv) > 1 and sys.argv[1].isdigit():
-        week_num = int(sys.argv[1])
+    args = sys.argv[1:]
+    week_arg = next((int(a) for a in args if a.isdigit()), None)
+    week_num = week_arg if week_arg is not None else get_current_academic_week()
+    force = "--force" in args
+    dry_run = "--dry-run" in args
+    no_upload = "--no-upload" in args
+
+    print(f"[{datetime.datetime.now().isoformat(timespec='seconds')}] Starting weekly news check for week {week_num}...", flush=True)
+    if week_num <= 0:
+        print("SKIP: Semester has not started yet.", flush=True)
+        return
+
+    # 1. Check if edition already exists in cloud (skip unless --force)
+    if not force:
+        try:
+            with urllib.request.urlopen(f"{API_BASE}/weekly-news", timeout=20) as resp:
+                news_data = json.loads(resp.read().decode("utf-8"))
+                editions = news_data.get("editions", {})
+                if str(week_num) in editions:
+                    print(f"SKIP: Edition for week {week_num} already exists ({editions[str(week_num)].get('videoUrl')}). Use --force to regenerate.", flush=True)
+                    return
+        except Exception as exc:
+            print(f"WARN: Could not check /weekly-news ({exc}), continuing...", flush=True)
+
+    # 2. Fetch live summaries for this week
+    with urllib.request.urlopen(f"{API_BASE}/summaries", timeout=30) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    items = data.get("summaries", data) if isinstance(data, dict) else data
+    week_summaries = [x for x in items if x.get("weekNum") == week_num]
+    if not week_summaries:
+        print(f"SKIP: No summaries uploaded yet for week {week_num} (e.g. vacation week).", flush=True)
+        return
 
     keys = load_env_file(TWIN_DIR / "keys.env")
+    tg_env = load_env_file(TELEGRAM_ENV)
     ids = load_env_file(TWIN_DIR / "ids.env")
-    eleven_key = keys.get("ELEVENLABS_API_KEY")
+
+    eleven_key = os.environ.get("ELEVENLABS_API_KEY") or keys.get("ELEVENLABS_API_KEY")
+    gemini_key = os.environ.get("GEMINI_API_KEY") or keys.get("GEMINI_API_KEY") or tg_env.get("GEMINI_API_KEY")
     voice_id = ids.get("ELEVEN_VOICE_ID", "IXZoL6GLiwH62df6VBtq")
     model_id = ids.get("ELEVEN_MODEL", "eleven_v4")
-    if not eleven_key:
-        raise RuntimeError("Missing ELEVENLABS_API_KEY in twin/keys.env")
 
-    # Fetch live summaries from Roshaket backend
-    scratch_summaries = Path(r"C:\Users\User\.gemini\antigravity\brain\a0cd8cc3-7988-45f9-bfda-a837361de074\scratch\summaries.json")
-    if scratch_summaries.exists():
-        data = json.loads(scratch_summaries.read_text(encoding="utf-8"))
-    else:
-        with urllib.request.urlopen(DEFAULT_SUMMARIES_URL, timeout=30) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
+    if not eleven_key or not gemini_key:
+        raise RuntimeError("Missing ELEVENLABS_API_KEY or GEMINI_API_KEY")
 
-    items = data.get("summaries", data) if isinstance(data, dict) else data
-    week_items = {x.get("courseKey"): x for x in items if x.get("weekNum") == week_num}
-    if "mor" not in week_items or "wassel" not in week_items:
-        raise RuntimeError(f"Expected both mor and wassel summaries for week {week_num}, found: {list(week_items.keys())}")
+    week_tasks = extract_week_tasks_from_html(week_num)
+    print(f"Found {len(week_summaries)} summaries and {len(week_tasks)} tasks for week {week_num}. Generating script with Gemini...", flush=True)
+    scenes_spec = generate_scenes_with_gemini(week_num, week_summaries, week_tasks, gemini_key)
+    print(f"Generated {len(scenes_spec)} scenes.", flush=True)
 
-    # Build scenes grounded in the live Week 7 summaries & Moodle deadlines
-    scenes_spec = [
-        {
-            "id": "intro",
-            "badge": "חדשות ראש-שקט",
-            "bg": "radial-gradient(circle at 50% 25%, #31102f 0%, #070b19 72%)",
-            "borderColor": "rgba(239, 35, 60, 0.6)",
-            "giantNum": "7",
-            "tagClass": "tag-news",
-            "courseTag": "🚀 מהדורת שבוע 7",
-            "title": "שני סיכומי השיעורים כבר באוויר!",
-            "cards": [
-                {"icon": "🟣", "numClass": "num-purple", "title": 'הערכת תוכניות – ד"ר ישי מור', "sub": "מפות מושגים, מודלים ומטלת חנוכה"},
-                {"icon": "🔵", "numClass": "num-cyan", "title": 'פיתוח חדשנות – ד"ר חאנין ואסל', "sub": "התנגדויות לשינוי + סטטוס תלקיט"},
-            ],
-            "narration": "היי חברים, עדכון קצר מרוֹ-שקט: שני סיכומי השיעורים של שבוע שבע כבר עלו לאפליקציה!",
-            "captions": [
-                'סיכומי <span class="hl">שבוע 7</span> כבר עלו לראש-שקט!',
-                'הערכת תוכניות ו<span class="hl">פיתוח חדשנות</span> ב-50 שניות',
-            ],
-        },
-        {
-            "id": "mor_concepts",
-            "badge": "הערכת תוכניות • שבוע 7",
-            "bg": "radial-gradient(circle at 50% 20%, #1e1b4b 0%, #070b19 75%)",
-            "borderColor": "rgba(129, 140, 248, 0.55)",
-            "tagClass": "tag-mor",
-            "courseTag": '🟣 הערכת תוכניות – ד"ר ישי מור',
-            "title": "זיקוק תוכנית ההערכה",
-            "cards": [
-                {"icon": "1", "numClass": "num-purple", "title": "מודל לוגי ⬅ CIPP", "sub": "הקשר, תשומות, תהליך (כל האקוסיסטם) ותוצאות"},
-                {"icon": "2", "numClass": "num-purple", "title": "מפת אמפתיה + יעדי SMART", "sub": "יעדים ריאליים לטווח הפרויקט (למשל 4 מתוך 6)"},
-                {"icon": "3", "numClass": "num-purple", "title": "שימוש ביקורתי ב-AI", "sub": "כלי עזר לחשיבה — לא מחליף הבנה"},
-            ],
-            "narration": "בקורס הערכת תוכניות של דוקטור ישי מור חיברנו בין המודל הלוגי, מודל סי איי פי פי ומפת אמפתיה, ולמדנו לקבוע יעדים ריאליים ומדידים לטווח הפרויקט.",
-            "captions": [
-                'חיבור מודל לוגי ל-<span class="hl">CIPP</span> ומפת אמפתיה',
-                'קביעת <span class="hl">יעדים ריאליים</span> לטווח הפרויקט',
-            ],
-        },
-        {
-            "id": "mor_task",
-            "badge": "דדליין חנוכה!",
-            "bg": "radial-gradient(circle at 50% 20%, #2e1065 0%, #070b19 75%)",
-            "borderColor": "rgba(239, 35, 60, 0.65)",
-            "tagClass": "tag-mor",
-            "courseTag": "🎯 מטלת Workshop במודל",
-            "title": "טיוטה ראשונה + הערכת עמיתים",
-            "cards": [
-                {"icon": "א", "numClass": "num-red", "title": "הגשת טיוטה: עד 06.12 (10:39)", "sub": "למה ומה מודדים, כלי הערכה ובעלי עניין"},
-                {"icon": "ב", "numClass": "num-purple", "title": "משוב עמיתים: 07.12 – 13.12", "sub": "שיבוץ אוטומטי במודל למשוב הדדי"},
-            ],
-            "narration": "שימו לב למטלת הוורקשופ במודל לשבוע חנוכה: עד יום ראשון, שישי בדצמבר בעשר שלושים ותשע, מגישים טיוטה ראשונה לתוכנית ההערכה, ומהשביעי עד השלושה עשר בדצמבר נותנים משוב עמיתים.",
-            "captions": [
-                'הגשת טיוטה ראשונה עד <span class="hl">06.12</span> (10:39)',
-                'הערכת עמיתים אוטומטית: <span class="hl">07.12 – 13.12</span>',
-            ],
-        },
-        {
-            "id": "wassel_concepts",
-            "badge": "פיתוח חדשנות • שבוע 7",
-            "bg": "radial-gradient(circle at 50% 20%, #0c4a6e 0%, #070b19 75%)",
-            "borderColor": "rgba(56, 189, 248, 0.55)",
-            "tagClass": "tag-wassel",
-            "courseTag": '🔵 פיתוח חדשנות – ד"ר חאנין ואסל',
-            "title": "התנגדויות לשינוי חינוכי",
-            "cards": [
-                {"icon": "1", "numClass": "num-cyan", "title": "אידיאולוגית | רגשית | מיומנותית", "sub": "אמונות, פחד מכישלון, או חוסר משאבים וזמן"},
-            ],
-            "split": {
-                "leftTitle": "התנגדות",
-                "leftSub": "מטרה: לעצור את היוזמה",
-                "rightTitle": "ביקורת בונה",
-                "rightSub": "מטרה: לשפר ולקדם",
-            },
-            "narration": "בקורס פיתוח חדשנות אצל דוקטור חאנין וָאסֶל צללנו לשלושה סוגי התנגדויות לשינוי: אידיאולוגית, רגשית ומיומנותית. ולמדנו להבחין בין התנגדות שמנסה לעצור, לבין ביקורת בונה שמקדמת.",
-            "captions": [
-                '3 סוגי התנגדות: אידיאולוגית, <span class="hl">רגשית</span> ומיומנותית',
-                'התנגדות עוצרת ≠ <span class="hl">ביקורת בונה</span> מקדמת',
-            ],
-        },
-        {
-            "id": "wassel_task",
-            "badge": "הרגעה + תלקיט",
-            "bg": "radial-gradient(circle at 50% 20%, #064e3b 0%, #070b19 75%)",
-            "borderColor": "rgba(16, 185, 129, 0.6)",
-            "tagClass": "tag-wassel",
-            "courseTag": "✅ סטטוס מטלות ואסל",
-            "title": "אין מטלה חדשה השבוע!",
-            "cards": [
-                {"icon": "✓", "numClass": "num-green", "title": "שבוע רגוע בפיתוח חדשנות", "sub": "חומר השיעור מזוקק אצלכם בראש-שקט"},
-                {"icon": "📁", "numClass": "num-cyan", "title": "הבהרה לתלקיט (חלק 2):", "sub": 'אפשר לנתח מוסד אחד או רשת חינוכית (כמו מופ"ת)'},
-            ],
-            "narration": "וחדשות טובות: אצל חאנין וָאסֶל אין מטלה חדשה להגשה השבוע. בתלקיט, אפשר לנתח מוסד אחד או רשת חינוכית שלמה.",
-            "captions": [
-                '<span class="hl">אין מטלה חדשה</span> להגשה השבוע אצל ואסל!',
-                'טיפ לתלקיט: מוסד אחד או <span class="hl">רשת חינוכית</span>',
-            ],
-        },
-        {
-            "id": "outro",
-            "badge": "roshaket.web.app",
-            "bg": "radial-gradient(circle at 50% 30%, #1e1b4b 0%, #070b19 72%)",
-            "borderColor": "rgba(56, 189, 248, 0.65)",
-            "tagClass": "tag-news",
-            "courseTag": "🎓 הכל מסודר במקום אחד",
-            "title": "כנסו עכשיו לראש-שקט",
-            "cards": [
-                {"icon": "🔗", "numClass": "num-purple", "title": "roshaket.web.app", "sub": "סיכומי השיעור, המושגים, התאריכים והקישורים"},
-            ],
-            "narration": "כל הסיכומים, המושגים והקישורים מחכים לכם עכשיו ברוֹ-שקט.",
-            "captions": [
-                'הכל מחכה עכשיו ב-<span class="hl">roshaket.web.app</span>',
-            ],
-        },
-    ]
+    if dry_run:
+        print(json.dumps(scenes_spec, ensure_ascii=False, indent=2))
+        return
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     out_mp4 = OUT_DIR / f"roshaket_week{week_num}_whatsapp_news.mp4"
@@ -557,12 +604,12 @@ def main():
         for idx, sc in enumerate(scenes_spec):
             mp3_path = tmp_path / f"sc_{idx:02d}.mp3"
             dur = synthesize_elevenlabs(sc["narration"], mp3_path, eleven_key, voice_id, model_id)
-            sc["duration"] = dur + 0.35  # short breathing pause per scene
+            sc["duration"] = dur + 0.35
             padded_mp3 = tmp_path / f"sc_{idx:02d}_pad.mp3"
             subprocess.run(
                 [
                     "ffmpeg", "-y", "-i", str(mp3_path),
-                    "-af", f"apad=pad_dur=0.35",
+                    "-af", "apad=pad_dur=0.35",
                     "-t", f"{sc['duration']:.3f}",
                     "-c:a", "libmp3lame", "-b:a", "128k",
                     str(padded_mp3),
@@ -571,7 +618,7 @@ def main():
                 capture_output=True,
             )
             audio_files.append(padded_mp3)
-            print(f"Scene {idx} ({sc['id']}): {sc['duration']:.2f}s")
+            print(f"Scene {idx} ({sc.get('id')}): {sc['duration']:.2f}s", flush=True)
 
         concat_txt = tmp_path / "audio_concat.txt"
         concat_txt.write_text(
@@ -610,7 +657,7 @@ def main():
             )
 
         html_file = tmp_path / "composition.html"
-        html_file.write_text(build_html(scenes_spec), encoding="utf-8")
+        html_file.write_text(build_html(scenes_spec, week_num), encoding="utf-8")
 
         fps = 24
         total_frames = int(round(total_dur * fps))
@@ -661,31 +708,36 @@ def main():
             check=True,
             capture_output=True,
         )
-        print(f"DONE: {out_mp4} ({total_dur:.2f}s)")
+        print(f"DONE: {out_mp4} ({total_dur:.2f}s)", flush=True)
 
-    if "--no-upload" not in sys.argv:
-        try:
-            import requests
-            dur_label = f"{int(total_dur // 60)}:{int(total_dur % 60):02d} דק'"
-            upload_url = "https://roshaket-podcast-engine-914327372720.europe-west1.run.app/upload-weekly-news"
-            with open(out_mp4, "rb") as vf:
-                resp = requests.post(
-                    upload_url,
-                    data={
-                        "weekNum": str(week_num),
-                        "title": f"מהדורת שבוע {week_num}",
-                        "duration": dur_label,
-                        "adminEmail": "saritofer.k@gmail.com",
-                    },
-                    files={"file": (out_mp4.name, vf, "video/mp4")},
-                    timeout=120,
-                )
-            if resp.ok:
-                print(f"CLOUD_UPLOAD_OK: {resp.json().get('edition', {}).get('videoUrl')}")
-            else:
-                print(f"CLOUD_UPLOAD_WARN: {resp.status_code} {resp.text[:200]}")
-        except Exception as exc:
-            print(f"CLOUD_UPLOAD_ERR: {exc}")
+    # Save ready-to-paste WhatsApp message
+    wa_msg = (
+        f"🎓 *מהדורת שבוע {week_num} בראש-שקט כבר באוויר!*\n"
+        f"סיכומי השיעורים, המשימות והדדליינים של השבוע – בדקה אחת:\n"
+        f"🎬 https://roshaket.web.app/news.html?w={week_num}"
+    )
+    (OUT_DIR / f"roshaket_week{week_num}_whatsapp_msg.txt").write_text(wa_msg, encoding="utf-8")
+
+    if not no_upload:
+        import requests
+        dur_label = f"{int(total_dur // 60)}:{int(total_dur % 60):02d} דק'"
+        upload_url = f"{API_BASE}/upload-weekly-news"
+        with open(out_mp4, "rb") as vf:
+            resp = requests.post(
+                upload_url,
+                data={
+                    "weekNum": str(week_num),
+                    "title": f"מהדורת שבוע {week_num}",
+                    "duration": dur_label,
+                    "adminEmail": "saritofer.k@gmail.com",
+                },
+                files={"file": (out_mp4.name, vf, "video/mp4")},
+                timeout=120,
+            )
+        if resp.ok:
+            print(f"CLOUD_UPLOAD_OK: {resp.json().get('edition', {}).get('videoUrl')}", flush=True)
+        else:
+            print(f"CLOUD_UPLOAD_WARN: {resp.status_code} {resp.text[:200]}", flush=True)
 
 
 if __name__ == "__main__":
