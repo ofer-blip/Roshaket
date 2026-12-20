@@ -3901,7 +3901,7 @@ window.addEventListener('DOMContentLoaded', () => {
                         <div style="padding: 10px 14px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; font-size: 12px; color: #475569;">
                             <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
                                 <div style="font-weight: 800; color: #1e1b4b; font-size: 13.5px;" id="menuUserDisplayName">משתמש מחובר</div>
-                                <span style="font-size: 10.5px; font-weight: 700; color: #4338ca; background: #eef2ff; padding: 2px 7px; border-radius: 999px;">v111</span>
+                                <span style="font-size: 10.5px; font-weight: 700; color: #4338ca; background: #eef2ff; padding: 2px 7px; border-radius: 999px;">v112</span>
                             </div>
                             <div style="font-size: 11.5px; color: #64748b; direction: ltr; text-align: right; word-break: break-all;" id="menuUserEmail"></div>
                         </div>
@@ -4018,10 +4018,11 @@ window.addEventListener('DOMContentLoaded', () => {
             <div class="open-meetings-title-wrap">
                 <div class="open-meetings-icon-box">🔥</div>
                 <div>
-                    <div class="open-meetings-title">
+                    <div class="open-meetings-title" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
                         <span>פגישות פתוחות · יעקב ואריק</span>
+                        <span id="openMeetingsCountBadge" style="display: none; font-size: 11.5px; font-weight: 800; color: #ffffff; background: #ea580c; padding: 2px 9px; border-radius: 999px;"></span>
                     </div>
-                    <div style="font-size: 15px; color: #9a3412; font-weight: 700; margin-top: 4px; line-height: 1.4;">
+                    <div id="openMeetingsSubtitle" style="font-size: 15px; color: #9a3412; font-weight: 700; margin-top: 4px; line-height: 1.4;">
                         הקוסם מתל אביב ומודל הנבחרות • איך מייצרים מהפכה ב-0 תקציב?
                     </div>
                 </div>
@@ -4920,6 +4921,182 @@ function toggleMeetingCuriosity(id, btn) {
             ? '<span>📕</span><span>סגור הרחבה</span>'
             : '<span>📖</span><span>סיקרן אותי (הרחבה)</span>';
     }
+}
+
+const DEFAULT_OPEN_MEETING_SEED = {
+    id: 'open_seed_22_11_2026',
+    weekNum: 6,
+    courseKey: 'open_meeting',
+    dateStr: '22.11.2026',
+    dateLabel: "יום א', 22.11.2026 · זום",
+    createdAt: '2026-11-22T12:00:00Z',
+    tag: 'פרדיגמת הרשת',
+    title: '"הקוסם מתל אביב" והחלום שאף אחד לא דיבר עליו',
+    subtitleHint: 'הקוסם מתל אביב ומודל הנבחרות • איך מייצרים מהפכה ב-0 תקציב?',
+    teaser: 'איך מודל שגרם לתלמידים ללמד תלמידים לבגרות בחינם נמחק ביום אחד? ולמה שני אנשים עם אותו חלום בדיוק יכולים להיפגש – ולצאת מהחדר בלי לדעת את זה?',
+    audioUrl: 'audio/%D7%90%D7%99%D7%9A_%D7%9E%D7%95%D7%93%D7%9C_%D7%94%D7%A0%D7%91%D7%97%D7%A8%D7%95%D7%AA_%D7%9E%D7%98%D7%91%D7%A8%D7%99%D7%94_%D7%94%D7%97%D7%9C%D7%99%D7%A3_%D7%90%D7%AA_%D7%94%D7%A4%D7%99%D7%A8%D7%9E%D7%99%D7%93%D7%94.m4a',
+    audioType: 'audio/mp4',
+    audioHeadline: 'פודקאסט המפגש: איך מודל הנבחרות החליף את הפירמידה?',
+    audioDuration: "15 דק' בנסיעה",
+    externalLinkUrl: 'https://claude.ai/artifact/49zVVvcur9wrMebdSpi8Gp#insights',
+    externalLinkLabel: '20 סימני הדרך · האתר של יעקב',
+    stories: [
+        {
+            emoji: '☕',
+            headline: 'הדייט הגרוע של ליאת ומנהל בית הספר',
+            body: 'יעקב ידע שלשניהם בוער בדיוק אותו חזון: למידה שיוצאת מכותלי בית הספר אל העולם האמיתי (מודל <em>Big Picture</em>). הוא חיבר ביניהם בעיניים בורקות. אבל כששני אנשים פוגשים מנהל בכיר, הפחד משתק: במקום לחלוק את התשוקה, הם ישבו שעה שלמה ודיברו בנימוס על תקציבים, מחקרים וטפסים. הם יצאו מהחדר בלי לדעת שהם שותפים לאותו חלום.',
+            takeaway: '🔑 הלקח: כשמגיעים לרתום מישהו, לא באים עם פתרון סגור ובירוקרטיה — באים עם שאלה פתוחה.'
+        },
+        {
+            emoji: '🎩',
+            headline: 'איך תלמידי טבריה העלימו את "הקוסם מתל אביב"?',
+            body: 'עיריית טבריה שפכה הון עתק על מומחים חיצוניים שלקחו את תלמידי י"ב חודשיים לפני הבגרות כדי "להציל את הציונים". כשנגמר הכסף, יעקב הציע רעיון שנשמע אז כהזיה: <em>תלמידים ילמדו תלמידים לבגרות בהיסטוריה</em>. התוצאות ריסקו את כל השיאים והתרחבו ל-500 כיתות מתמטיקה 5 יח"ל ברחבי הארץ. כולם חגגו.',
+            takeaway: '⚡ מהפכה אמיתית: לא לשפוך עוד תקציב על הפירמידה, אלא להפוך את הצרכנים לספקים (יותר ב-0 משאבים).'
+        },
+        {
+            emoji: '🏛️',
+            headline: 'החרב של ראש העיר והסוד של חדרה',
+            body: 'ואז הגיע השבר: ראש עיר חדש נבחר בטבריה, ושר חינוך חדש נכנס למשרד — ובמחי יד אחת כל הפרויקט המפואר נמחק כאילו לא היה. למה? כי הפירמידה מזהה רשת עצמאית כאיום ומוחקת אותה ברגע שה"משוגע לדבר" זז. איך הדמוקרטי בחדרה שרד כבר 6 דורות של מנהלים? פשוט מאוד: הם יצרו "פורום מנהלים לדורותיהם" שמגבה ומגן על המנהל התורן מול לחצים מבחוץ.',
+            takeaway: '🛡️ שרידות: אל תבנה מיזם שחי על הכריזמה שלך — בנה רשת עמיתים שתשמור עליו כשתלך.'
+        },
+        {
+            emoji: '🚶‍♂️',
+            headline: 'מסיבת הרחוב ואיך "הולכים באוויר"',
+            body: 'אם תרצו לארגן מסיבת רחוב שכונתית דרך העירייה, תצטרכו אישורי משטרה, ביטוח ותקציב — ותתייאשו תוך שבוע. אבל אם תוציאו שולחן קטן לרחוב, שתי קערות במבה ורמקול קטן עם מוזיקה? השכן ממול ירוץ להביא שתייה, ההיא מלמעלה תוריד כיסאות, והמסיבה תיוולד מעצמה. המשאבים לעולם לא מחכים באקסל — הם נשאבים לתוך התנועה ברגע שעושים את הצעד הראשון.',
+            takeaway: '🚀 לפעולה מחר: לא לחכות לאישורים ולתקציב. להוציא את שולחן הבמבה של המיזם לרחוב.'
+        }
+    ]
+};
+
+function renderOpenMeetingsAccordion() {
+    const container = document.getElementById('openMeetingsBodyContainer');
+    if (!container) return;
+
+    const allSummaries = (typeof loadAllLessonSummaries === 'function') ? loadAllLessonSummaries() : [];
+    const dynamicOpen = allSummaries.filter(s => s && s.courseKey === 'open_meeting');
+    const seenIds = new Set();
+    const merged = [];
+
+    dynamicOpen.forEach(item => {
+        if (!seenIds.has(item.id)) {
+            seenIds.add(item.id);
+            merged.push(item);
+        }
+    });
+    if (!seenIds.has(DEFAULT_OPEN_MEETING_SEED.id)) {
+        merged.push(DEFAULT_OPEN_MEETING_SEED);
+    }
+
+    merged.sort((a, b) => {
+        const cA = String(a.createdAt || '');
+        const cB = String(b.createdAt || '');
+        if (cA !== cB) return cB.localeCompare(cA);
+        return Number(b.weekNum || 0) - Number(a.weekNum || 0);
+    });
+
+    const latest = merged[0];
+    const subtitleEl = document.getElementById('openMeetingsSubtitle');
+    if (subtitleEl && latest) {
+        subtitleEl.textContent = latest.subtitleHint || `${latest.title}${latest.dateStr ? ' • ' + latest.dateStr : ''}`;
+    }
+    const badgeEl = document.getElementById('openMeetingsCountBadge');
+    if (badgeEl) {
+        if (merged.length > 1) {
+            badgeEl.style.display = 'inline-block';
+            badgeEl.textContent = `${merged.length} מפגשים`;
+        } else {
+            badgeEl.style.display = 'none';
+        }
+    }
+
+    const safeEsc = (str) => (typeof escapeHtml === 'function') ? escapeHtml(str || '') : String(str || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+    container.innerHTML = merged.map((m, idx) => {
+        const safeId = String(m.id || ('open_' + idx)).replace(/[^a-zA-Z0-9_-]/g, '_');
+        const expandId = `curiosity_${safeId}`;
+        const dateLabel = m.dateLabel || (m.dateStr ? `יום א', ${m.dateStr} · זום` : 'מפגש פתוח · זום');
+        const tagLabel = m.tag || 'מפגש פתוח';
+        const isLatestNew = idx === 0 && merged.length > 1;
+
+        let storiesHtml = '';
+        if (Array.isArray(m.stories) && m.stories.length > 0) {
+            storiesHtml = m.stories.map(st => `
+                <div class="story-block">
+                    <div class="story-headline">
+                        <span>${safeEsc(st.emoji || '✨')}</span>
+                        <span>${safeEsc(st.headline || '')}</span>
+                    </div>
+                    <p style="margin: 0; color: #334155;">${st.body || ''}</p>
+                    ${st.takeaway ? `<div class="story-takeaway">${st.takeaway}</div>` : ''}
+                </div>
+            `).join('');
+        } else {
+            const fallbackItems = [...(m.rules || []), ...(m.concepts || [])];
+            storiesHtml = fallbackItems.map(item => `
+                <div class="story-block">
+                    <p style="margin: 0; color: #334155;">${item}</p>
+                </div>
+            `).join('');
+        }
+
+        const audioHtml = m.audioUrl ? `
+            <div class="meeting-audio-box">
+                <div class="meeting-audio-header">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span style="font-size: 20px;">🎧</span>
+                        <span>${safeEsc(m.audioHeadline || m.audioTitle || 'פודקאסט סיכום המפגש')}</span>
+                    </div>
+                    <span style="font-size: 11.5px; background: #ea580c; color: white; padding: 2px 7px; border-radius: 999px; white-space: nowrap;">${safeEsc(m.audioDuration || "~5 דק'")}</span>
+                </div>
+                <audio class="meeting-audio-player" controls preload="metadata">
+                    <source src="${m.audioUrl}" type="${m.audioType || 'audio/mpeg'}">
+                    דפדפן זה אינו תומך בניגון אודיו.
+                </audio>
+            </div>
+        ` : '';
+
+        const videoBtnHtml = m.videoUrl ? `
+            <button type="button" class="btn-meeting-pill btn-meeting-link" onclick="openLessonSummaryModal(${Number(m.weekNum || 1)}, 'open_meeting', '${safeEsc(m.id)}')">
+                <span>🎬</span>
+                <span>סרטון סיכום קצר</span>
+                <span style="font-size: 11px;">↗</span>
+            </button>
+        ` : '';
+
+        const externalBtnHtml = m.externalLinkUrl ? `
+            <a href="${m.externalLinkUrl}" target="_blank" rel="noopener noreferrer" class="btn-meeting-pill btn-meeting-link">
+                <span>🌐</span>
+                <span>${safeEsc(m.externalLinkLabel || 'קישור למפגש')}</span>
+                <span style="font-size: 11px;">↗</span>
+            </a>
+        ` : '';
+
+        return `
+            <div class="meeting-entry-card" style="${idx > 0 ? 'margin-top: 16px;' : ''}">
+                <div class="meeting-entry-top">
+                    <span class="meeting-entry-date">${safeEsc(dateLabel)}</span>
+                    <div style="display: flex; align-items: center; gap: 6px;">
+                        ${isLatestNew ? '<span style="font-size: 11.5px; font-weight: 800; color: #ffffff; background: #ea580c; padding: 2px 8px; border-radius: 999px;">חדש!</span>' : ''}
+                        <span style="font-size: 12px; font-weight: 800; color: #ea580c; background: #fff7ed; padding: 2px 8px; border-radius: 999px; border: 1px solid #fed7aa;">${safeEsc(tagLabel)}</span>
+                    </div>
+                </div>
+                <div class="meeting-entry-title">${safeEsc(m.title || '')}</div>
+                <div class="meeting-entry-teaser">${safeEsc(m.teaser || '')}</div>
+                <div class="meeting-curiosity-expand" id="${expandId}">
+                    ${storiesHtml}
+                </div>
+                ${audioHtml}
+                <div class="meeting-actions-row">
+                    <button type="button" class="btn-meeting-pill btn-meeting-curious" onclick="toggleMeetingCuriosity('${expandId}', this)">
+                        <span>📖</span>
+                        <span>סיקרן אותי (הרחבה)</span>
+                    </button>
+                    ${videoBtnHtml}
+                    ${externalBtnHtml}
+                </div>
+            </div>
+        `;
+    }).join('');
 }
 
 const PRIMARY_ADMIN_EMAIL = 'saritofer.k@gmail.com';
@@ -6985,7 +7162,7 @@ if ('serviceWorker' in navigator) {
             .then(reg => {
                 swRegistration = reg;
                 reg.update();
-                console.log('Roshaket SW v111 Registered!', reg);
+                console.log('Roshaket SW v112 Registered!', reg);
             })
             .catch(err => console.log('SW Registration failed: ', err));
     });
@@ -8004,7 +8181,8 @@ function scrollToWeekCard(weekNum) {
 const COURSE_META_MAP = {
     mor: { name: 'הערכת תוכניות – ד"ר ישי מור', shortName: 'הערכת תוכניות – מור', emoji: '🟣', color: '#4338ca', bg: '#f5f3ff', border: '#c4b5fd' },
     wassel: { name: 'פיתוח חדשנות – ד"ר ואסל', shortName: 'פיתוח חדשנות – ואסל', emoji: '🔵', color: '#0369a1', bg: '#f0f9ff', border: '#7dd3fc' },
-    levy: { name: 'סוגיות בהערכה – ד"ר עדי לוי-ורד ואילה ליאור', shortName: 'סוגיות בהערכה – לוי-ורד', emoji: '🟢', color: '#047857', bg: '#f0fdf4', border: '#86efac' }
+    levy: { name: 'סוגיות בהערכה – ד"ר עדי לוי-ורד ואילה ליאור', shortName: 'סוגיות בהערכה – לוי-ורד', emoji: '🟢', color: '#047857', bg: '#f0fdf4', border: '#86efac' },
+    open_meeting: { name: 'פגישות פתוחות · יעקב ואריק', shortName: 'פגישות פתוחות – יעקב ואריק', emoji: '🔥', color: '#c2410c', bg: '#fff7ed', border: '#fdba74' }
 };
 
 const DEFAULT_LESSON_SUMMARIES = [
@@ -8410,6 +8588,7 @@ async function syncCloudSummariesFromServer() {
             saveCustomLessonSummaries(Array.from(map.values()));
             if (typeof render === 'function') render();
             if (typeof updateWhatsNewUI === 'function') updateWhatsNewUI();
+            if (typeof renderOpenMeetingsAccordion === 'function') renderOpenMeetingsAccordion();
         }
     } catch (e) {
         console.warn('Cloud summaries sync skipped:', e);
@@ -9064,6 +9243,7 @@ function updateWhatsNewUI() {
     }
 
     const allSummaries = loadAllLessonSummaries();
+    if (typeof renderOpenMeetingsAccordion === 'function') renderOpenMeetingsAccordion();
     const readIds = getReadSummaryIds();
     const unreadSummaries = allSummaries.filter(s => !readIds.includes(s.id));
 
@@ -9078,19 +9258,20 @@ function updateWhatsNewUI() {
         }
     }
 
-    // 2. Update Floating Bubble Banner on Main Board
+    // 2. Update Floating Bubble Banner on Main Board (academic courses only; open meetings render in the dedicated orange card)
     const banner = document.getElementById('whatsNewBubbleBanner');
     if (!banner) return;
 
-    if (allSummaries.length === 0) {
+    const academicSummaries = allSummaries.filter(s => s.courseKey !== 'open_meeting');
+    if (academicSummaries.length === 0) {
         banner.style.display = 'none';
         return;
     }
 
     // Show all summaries from the latest week in the top banner
-    const latest = allSummaries[0];
+    const latest = academicSummaries[0];
     const latestWeek = Number(latest.weekNum);
-    const weekSummaries = allSummaries.filter(s => Number(s.weekNum) === latestWeek);
+    const weekSummaries = academicSummaries.filter(s => Number(s.weekNum) === latestWeek);
     const dismissedId = sessionStorage.getItem('roshaket_dismissed_bubble_id');
     if (dismissedId === latest.id && unreadSummaries.length === 0) {
         banner.style.display = 'none';
@@ -10479,6 +10660,7 @@ document.addEventListener('toggle', (e) => {
                             <option value="mor">🟣 הערכת תוכניות – ד"ר ישי מור</option>
                             <option value="wassel">🔵 פיתוח חדשנות – ד"ר ואסל</option>
                             <option value="levy">🟢 סוגיות בהערכה – ד"ר עדי לוי-ורד</option>
+                            <option value="open_meeting">🔥 פגישות פתוחות – יעקב ואריק</option>
                         </select>
                     </div>
                     <div class="alma-studio-field" style="margin-bottom: 0;">

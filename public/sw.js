@@ -1,5 +1,5 @@
-﻿// Service Worker for Roshaket PWA - v111
-const CACHE_NAME = 'roshaket-v111';
+﻿// Service Worker for Roshaket PWA - v112
+const CACHE_NAME = 'roshaket-v112';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
