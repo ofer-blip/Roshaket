@@ -1684,7 +1684,7 @@ window.addEventListener('DOMContentLoaded', () => {
             margin-bottom: 14px;
             overflow: hidden;
             box-shadow: 0 8px 22px -6px rgba(16, 185, 129, 0.22);
-            transition: all 0.25s ease;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
         .tasks-accordion-header {
             padding: 15px 20px;
@@ -1736,7 +1736,6 @@ window.addEventListener('DOMContentLoaded', () => {
         }
         .tasks-accordion.open .tasks-accordion-body {
             display: block;
-            animation: fadeInDown 0.2s ease-out;
         }
 
         /* Compact Mode for Top Bars when Tasks Accordion is Open */
@@ -3973,7 +3972,7 @@ window.addEventListener('DOMContentLoaded', () => {
                         <div style="padding: 10px 14px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; font-size: 12px; color: #475569;">
                             <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
                                 <div style="font-weight: 800; color: #1e1b4b; font-size: 13.5px;" id="menuUserDisplayName">משתמש מחובר</div>
-                                <span style="font-size: 10.5px; font-weight: 700; color: #4338ca; background: #eef2ff; padding: 2px 7px; border-radius: 999px;">v114</span>
+                                <span style="font-size: 10.5px; font-weight: 700; color: #4338ca; background: #eef2ff; padding: 2px 7px; border-radius: 999px;">v115</span>
                             </div>
                             <div style="font-size: 11.5px; color: #64748b; direction: ltr; text-align: right; word-break: break-all;" id="menuUserEmail"></div>
                         </div>
@@ -7338,11 +7337,11 @@ if ('serviceWorker' in navigator) {
     });
 
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=114', { updateViaCache: 'none' })
+        navigator.serviceWorker.register('./sw.js?v=115', { updateViaCache: 'none' })
             .then(reg => {
                 swRegistration = reg;
                 reg.update();
-                console.log('Roshaket SW v114 Registered!', reg);
+                console.log('Roshaket SW v115 Registered!', reg);
             })
             .catch(err => console.log('SW Registration failed: ', err));
     });
@@ -8752,9 +8751,13 @@ async function syncWeeklyNewsFromServer() {
         if (!resp.ok) return;
         const data = await resp.json();
         if (data && data.editions && typeof data.editions === 'object') {
-            weeklyNewsIndex = data.editions;
-            localStorage.setItem('roshaket_weekly_news_v1', JSON.stringify(weeklyNewsIndex));
-            if (typeof render === 'function') render();
+            const nextJson = JSON.stringify(data.editions);
+            const prevJson = JSON.stringify(weeklyNewsIndex || {});
+            if (nextJson !== prevJson) {
+                weeklyNewsIndex = data.editions;
+                localStorage.setItem('roshaket_weekly_news_v1', nextJson);
+                if (typeof render === 'function') render();
+            }
         }
     } catch (e) {
         console.warn('Weekly news sync skipped:', e);
@@ -8797,7 +8800,6 @@ async function syncCloudSummariesFromServer() {
             saveCustomLessonSummaries(Array.from(map.values()));
             if (typeof render === 'function') render();
             if (typeof updateWhatsNewUI === 'function') updateWhatsNewUI();
-            if (typeof renderOpenMeetingsAccordion === 'function') renderOpenMeetingsAccordion();
         }
     } catch (e) {
         console.warn('Cloud summaries sync skipped:', e);
@@ -10344,9 +10346,6 @@ async function runFullAlmaDraftPipeline() {
 // Re-render and initialize What's New UI once Lesson Summary Engine is loaded
 render();
 updateWhatsNewUI();
-
-// Initial Render
-render();
 
 // ==========================================
 // ACCESS CONTROL & COURSE REGISTRATION (Google Sheets)
