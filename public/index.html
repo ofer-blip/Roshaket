@@ -2826,6 +2826,78 @@ window.addEventListener('DOMContentLoaded', () => {
         }
 
 
+        /* Colorful Work Modal (Semester 3 Innovation - Yaakov & Arik) */
+        #colorfulWorkModal .modal-card {
+            max-width: 760px;
+            width: 95%;
+            max-height: 90vh;
+            max-height: 90dvh;
+            overflow-y: auto;
+            padding: 24px 22px;
+            border-radius: 24px;
+            background: #ffffff;
+            border: 2px solid #ea580c;
+            box-shadow: 0 25px 60px -10px rgba(234, 88, 12, 0.22);
+            text-align: right;
+        }
+
+        .cw-section-card {
+            background: #fffaf5;
+            border: 1.5px solid #fed7aa;
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 14px;
+        }
+
+        .cw-task-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 12px;
+            background: #ffffff;
+            border: 1px solid #ffedd5;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+
+        .cw-task-row:last-child { margin-bottom: 0; }
+        .cw-task-row.done {
+            background: #f0fdf4;
+            border-color: #86efac;
+        }
+
+        .cw-task-row input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            accent-color: #16a34a;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .cw-criterion-card {
+            background: #ffffff;
+            border: 1px solid #fed7aa;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .cw-criterion-card:last-child { margin-bottom: 0; }
+
+        .cw-legend-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
         /* Portfolio Modal & Tracking Space - Wassel Innovation */
         #portfolioModal .modal-card {
             max-width: 740px;
@@ -3901,7 +3973,7 @@ window.addEventListener('DOMContentLoaded', () => {
                         <div style="padding: 10px 14px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; font-size: 12px; color: #475569;">
                             <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
                                 <div style="font-weight: 800; color: #1e1b4b; font-size: 13.5px;" id="menuUserDisplayName">משתמש מחובר</div>
-                                <span style="font-size: 10.5px; font-weight: 700; color: #4338ca; background: #eef2ff; padding: 2px 7px; border-radius: 999px;">v113</span>
+                                <span style="font-size: 10.5px; font-weight: 700; color: #4338ca; background: #eef2ff; padding: 2px 7px; border-radius: 999px;">v114</span>
                             </div>
                             <div style="font-size: 11.5px; color: #64748b; direction: ltr; text-align: right; word-break: break-all;" id="menuUserEmail"></div>
                         </div>
@@ -4125,6 +4197,10 @@ window.addEventListener('DOMContentLoaded', () => {
                         <span>20 סימני הדרך · האתר של יעקב</span>
                         <span style="font-size: 11px;">↗</span>
                     </a>
+                    <button type="button" class="btn-meeting-pill" onclick="openColorfulWorkModal()" style="background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); color: #c2410c; border: 1.5px solid #fdba74; font-weight: 800;">
+                        <span>🎨</span>
+                        <span>העבודה הצבעונית</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -4194,6 +4270,20 @@ window.addEventListener('DOMContentLoaded', () => {
                 </div>
                 <button class="btn btn-primary" onclick="openLearningLogModal()" style="background: #9333ea; color: white; padding: 8px 16px; font-size: 13.5px; border-radius: 10px; box-shadow: 0 4px 12px rgba(147, 51, 234, 0.25);">
                     📝 פתח מרחב יומן למידה
+                </button>
+            </div>
+
+            <!-- Colorful Work Hub Banner (Yaakov & Arik - Semester 3) -->
+            <div style="background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); border: 1.5px solid #fdba74; border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="font-size: 26px;">🎨</span>
+                    <div>
+                        <div style="font-weight: 800; font-size: 15.5px; color: #9a3412;">מרחב העבודה הצבעונית – מיזם וחדשנות (יעקב ואריק)</div>
+                        <div style="font-size: 12.5px; color: #c2410c;" id="colorfulWorkBannerSub">מסמך צבעוני + תוצר מדיה + סיור • 6 קריטריונים להערכה עצמית • יעד: <strong>28.02.2027</strong></div>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="openColorfulWorkModal()" style="background: linear-gradient(135deg, #ea580c, #d97706); color: white; padding: 8px 16px; font-size: 13.5px; border-radius: 10px; box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);">
+                    🎨 פתח מרחב עבודה
                 </button>
             </div>
 
@@ -4686,6 +4776,96 @@ window.addEventListener('DOMContentLoaded', () => {
 </div>
 
 
+
+<!-- Colorful Work Tracking Modal (Yaakov & Arik - Semester 3) -->
+<div class="modal-overlay" id="colorfulWorkModal" onclick="if(event.target === this) closeColorfulWorkModal()">
+    <div class="modal-card">
+        <div class="portfolio-header" style="border-bottom-color: #fed7aa;">
+            <div>
+                <h3 style="font-size: 20px; font-weight: 800; color: #9a3412; display: flex; align-items: center; gap: 8px; margin-bottom: 2px;">
+                    <span>🎨</span>
+                    <span>מרחב "העבודה הצבעונית" – מיזם וחדשנות</span>
+                </h3>
+                <p style="font-size: 13px; color: #64748b; margin: 0; font-weight: 600;">
+                    סיום סמסטר ג' (יעקב ואריק) • מה חדשני במיזם שלי ומה פוטנציאל ההתפתחות?
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <button id="cwBackToReportBtn" class="btn" onclick="returnToQuickStatusFromColorfulWork()" style="display: none; align-items: center; gap: 5px; background: #ffffff; color: #c2410c; border: 1.5px solid #fdba74; border-radius: 8px; padding: 4px 10px; font-size: 12.5px; font-weight: 800; cursor: pointer;">
+                    <span>↶</span>
+                    <span>חזור לדוח המצב</span>
+                </button>
+                <button class="modal-close-x" onclick="handleColorfulWorkCloseX()" title="סגור" aria-label="סגור">✕</button>
+            </div>
+        </div>
+
+        <!-- Progress + Target Date + Reminders -->
+        <div style="background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); border: 1.5px solid #fdba74; border-radius: 16px; padding: 14px 16px; margin-bottom: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
+                <div style="font-size: 14.5px; font-weight: 800; color: #9a3412;" id="cwProgressLabel">התקדמות: 0 מתוך 7 סעיפים מוכנים</div>
+                <div style="font-size: 12.5px; font-weight: 800; color: #c2410c; background: #ffffff; padding: 3px 10px; border-radius: 999px; border: 1px solid #fdba74;" id="cwDaysLeftLabel">יעד: 28.02.2027</div>
+            </div>
+            <div style="height: 10px; background: #ffffff; border-radius: 999px; overflow: hidden; border: 1px solid #fdba74; margin-bottom: 12px;">
+                <div id="cwProgressBar" style="height: 100%; width: 0%; background: linear-gradient(90deg, #ea580c, #f59e0b, #10b981); transition: width 0.25s ease;"></div>
+            </div>
+            <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px;">
+                <a href="https://docs.google.com/document/d/18tYqshd4QMkchup-_rdCsLdyugtTKAXnb2ofan8JCMI/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn" style="background: #ffffff; color: #9a3412; border: 1.5px solid #fdba74; font-size: 12.5px; padding: 6px 12px; text-decoration: none;">
+                    📄 מסמך ההנחיות ↗
+                </a>
+                <button type="button" class="btn" onclick="syncColorfulWorkReminder(false)" style="background: #ea580c; color: #ffffff; font-size: 12.5px; padding: 6px 12px;">
+                    📅 תזכורת הגשה ביומן
+                </button>
+                <button type="button" class="btn" onclick="syncColorfulWorkReminder(true)" style="background: #ffffff; color: #c2410c; border: 1.5px solid #fdba74; font-size: 12.5px; padding: 6px 12px;">
+                    🔁 צ'ק-אין שבועי (15 דק')
+                </button>
+                <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #7c2d12; margin-right: auto;">
+                    <span>תאריך יעד:</span>
+                    <input type="date" id="cwTargetDateInput" onchange="setColorfulWorkTargetDate(this.value)" style="border: 1px solid #fdba74; border-radius: 8px; padding: 3px 6px; font-family: inherit; font-size: 12px; color: #7c2d12; background: #ffffff;">
+                </label>
+            </div>
+            <div style="font-size: 11px; color: #9a3412; margin-top: 6px;">* במסמך ההנחיות מופיע התאריך "31/2" — ברירת המחדל כאן היא 28.02.2027 ואפשר לשנות בכל רגע.</div>
+        </div>
+
+        <!-- Source Color Legend -->
+        <div class="cw-section-card">
+            <div style="font-size: 13.5px; font-weight: 800; color: #9a3412; margin-bottom: 8px;">🖌️ מקרא צביעת הטקסט במסמך</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                <span class="cw-legend-pill" style="background: #fef9c3; color: #854d0e;">🟡 צהוב: ספרות אקדמית</span>
+                <span class="cw-legend-pill" style="background: #dbeafe; color: #1e40af;">🔵 כחול: אינטרנט / AI*</span>
+                <span class="cw-legend-pill" style="background: #f1f5f9; color: #0f172a;">⚫ שחור/לבן: כתיבה אישית</span>
+                <span class="cw-legend-pill" style="background: #fae8ff; color: #86198f;">🟣 צבע אישי: עמיתים ושיחה</span>
+            </div>
+            <div style="font-size: 11px; color: #64748b; margin-top: 6px;">* במסמך ההנחיות הצבע הכחול מופיע גם לאינטרנט וגם ל-AI — כדאי לוודא מול יעקב ואריק.</div>
+        </div>
+
+        <!-- Deliverables Checklist -->
+        <div class="cw-section-card">
+            <div style="font-size: 14px; font-weight: 800; color: #9a3412; margin-bottom: 10px;">✅ צ'קליסט תוצרי ההגשה</div>
+            <div id="cwChecklistContainer"></div>
+        </div>
+
+        <!-- Self-Assessment 6 Criteria -->
+        <div class="cw-section-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                <div style="font-size: 14px; font-weight: 800; color: #9a3412;">📊 הערכה עצמית (שלב א'): 6 קריטריונים × 0–20</div>
+                <div id="cwScoreSummaryBadge" style="font-size: 12.5px; font-weight: 800; color: #ffffff; background: #9a3412; padding: 4px 12px; border-radius: 999px;">
+                    סה"כ: 0/120 • ציון: 0/100
+                </div>
+            </div>
+            <div id="cwCriteriaContainer"></div>
+            <div id="cwGrowthGapNote" style="font-size: 12px; color: #7c2d12; font-weight: 700; margin-top: 8px; background: #ffffff; padding: 8px 12px; border-radius: 10px; border: 1px dashed #fdba74;"></div>
+        </div>
+
+        <div id="cwFooterButtons" style="display: flex; gap: 10px; margin-top: 10px;">
+            <button id="cwReturnFooterBtn" class="btn btn-primary" style="display: none; flex: 2; background: #ea580c; color: white; justify-content: center; font-size: 14.5px; font-weight: 800;" onclick="returnToQuickStatusFromColorfulWork()">
+                ↶ חזור לדוח המצב
+            </button>
+            <button class="btn" id="cwCloseFooterBtn" style="flex: 1; background: #0f172a; color: white; justify-content: center; font-size: 14px; font-weight: 700;" onclick="closeColorfulWorkModal()">
+                סגור
+            </button>
+        </div>
+    </div>
+</div>
 
 <!-- Portfolio Tracking Modal (Wassel Innovation) -->
 <div class="modal-overlay" id="portfolioModal" onclick="if(event.target === this) closePortfolioModal()">
@@ -7158,11 +7338,11 @@ if ('serviceWorker' in navigator) {
     });
 
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=111', { updateViaCache: 'none' })
+        navigator.serviceWorker.register('./sw.js?v=114', { updateViaCache: 'none' })
             .then(reg => {
                 swRegistration = reg;
                 reg.update();
-                console.log('Roshaket SW v113 Registered!', reg);
+                console.log('Roshaket SW v114 Registered!', reg);
             })
             .catch(err => console.log('SW Registration failed: ', err));
     });
@@ -7407,6 +7587,35 @@ function openQuickStatusModal() {
         </td>
     `;
     tbody.appendChild(pTr);
+
+    // Dedicated Colorful Work row (Yaakov & Arik - Semester 3)
+    const cwState = loadColorfulWorkState();
+    const cwTotal = COLORFUL_WORK_TASKS.length;
+    const cwDone = COLORFUL_WORK_TASKS.filter(t => cwState.done && cwState.done[t.id]).length;
+    const cwPct = Math.round((cwDone / cwTotal) * 100);
+    const cwShortDate = formatShortDayMonth(cwState.targetDate || '2027-02-28');
+    const cwTr = document.createElement('tr');
+    cwTr.style.cursor = 'pointer';
+    cwTr.style.background = '#fff7ed';
+    cwTr.onclick = () => { closeQuickStatusModal(); openColorfulWorkModal(true); };
+    cwTr.title = "לחץ לפתיחת מרחב העבודה הצבעונית";
+    cwTr.innerHTML = `
+        <td style="font-weight: 800; color: #9a3412;">
+            <span class="course-mini-pill" style="background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; font-weight: 800;">
+                🎨 העבודה הצבעונית (יעקב ואריק)
+            </span>
+        </td>
+        <td style="text-align: center;">
+            <span class="status-badge-inline" style="background: ${cwDone === cwTotal ? '#dcfce7' : '#ffffff'}; color: ${cwDone === cwTotal ? '#15803d' : '#c2410c'}; border: 1.5px solid ${cwDone === cwTotal ? '#86efac' : '#fdba74'};">
+                ${cwDone === cwTotal ? '✅ הושלם' : `⏳ ${cwDone}/${cwTotal} מוכנות`}
+            </span>
+        </td>
+        <td style="text-align: center; font-weight: 700;">
+            <div style="font-size: 13.5px; color: #ea580c; font-weight: 800;">${cwPct}%</div>
+            <div style="font-size: 11px; color: #64748b; font-weight: 700;">יעד: ${cwShortDate}</div>
+        </td>
+    `;
+    tbody.appendChild(cwTr);
 
     // Dedicated Learning Log row for Mor
     let logCompleted = 0;
@@ -11147,6 +11356,391 @@ async function loadAdminInsightsData() {
         body.innerHTML = `<div style="color: #dc2626; padding: 20px;">שגיאה בטעינת הנתונים: ${escapeHtml(e.message)}</div>`;
     }
 }
+
+// ============================================================
+// Colorful Work Space ("העבודה הצבעונית" – יעקב ואריק, סמסטר ג')
+// ============================================================
+const COLORFUL_WORK_STORAGE_KEY = 'roshaket_colorful_work_v1';
+const COLORFUL_WORK_DOC_URL = 'https://docs.google.com/document/d/18tYqshd4QMkchup-_rdCsLdyugtTKAXnb2ofan8JCMI/edit?usp=sharing';
+
+const COLORFUL_WORK_TASKS = [
+    { id: 'cw_desc', title: 'תיאור המיזם והסטטוס הנוכחי', desc: 'מהו המיזם ואיפה הוא עומד כיום?' },
+    { id: 'cw_innov', title: 'ניתוח החדשנות', desc: 'מה חדשני במיזם כיום או צפוי להיות חדשני בו בעתיד?' },
+    { id: 'cw_growth', title: 'כיווני התפתחות', desc: 'לאן המיזם הולך מכאן ואפשרויות הצמיחה העתידיות.' },
+    { id: 'cw_syllabus', title: '"סילבוס הפוך"', desc: 'רשימת מקורות הלמידה וההשראה (אנשים, ספרים, פודקאסטים, כלי AI).' },
+    { id: 'cw_colors', title: 'צביעת הטקסט לפי מקרא המקורות', desc: 'צהוב (אקדמי), כחול (אינטרנט/AI), שחור/לבן (אישי), צבע אישי (עמיתים/שיחה).' },
+    { id: 'cw_media', title: 'תוצר ויזואלי/קולי (Media)', desc: 'סרטון וידאו, פודקאסט או מצגת מעוצבת שממחישים את ערך המיזם.' },
+    { id: 'cw_tour', title: 'סיור במיזם (סמסטר ד\') + 2 ביקורי עמיתים', desc: 'קביעת תאריך, תכנון מסלול הסיור וביקור והערכת 2 מיזמים של עמיתים.' }
+];
+
+const COLORFUL_WORK_CRITERIA_OPTIONS = [
+    'היתכנות',
+    'אימפקט חברתי/חינוכי',
+    'חדשנות',
+    'חווית משתמש (UX)',
+    'Storytelling',
+    'בשלות טכנולוגית',
+    'קיימות (Sustainability)',
+    'עבודת צוות',
+    'ביסוס נתונים',
+    'קריטריון מותאם אישית'
+];
+
+function getDefaultColorfulWorkState() {
+    return {
+        targetDate: '2027-02-28',
+        done: {},
+        criteria: [
+            { name: 'היתכנות', customName: '', score: 0, reason: '' },
+            { name: 'אימפקט חברתי/חינוכי', customName: '', score: 0, reason: '' },
+            { name: 'חדשנות', customName: '', score: 0, reason: '' },
+            { name: 'חווית משתמש (UX)', customName: '', score: 0, reason: '' },
+            { name: 'Storytelling', customName: '', score: 0, reason: '' },
+            { name: 'בשלות טכנולוגית', customName: '', score: 0, reason: '' }
+        ]
+    };
+}
+
+function loadColorfulWorkState() {
+    try {
+        const raw = localStorage.getItem(COLORFUL_WORK_STORAGE_KEY);
+        if (!raw) return getDefaultColorfulWorkState();
+        const parsed = JSON.parse(raw);
+        const def = getDefaultColorfulWorkState();
+        return {
+            targetDate: parsed.targetDate || def.targetDate,
+            done: (parsed.done && typeof parsed.done === 'object') ? parsed.done : {},
+            criteria: Array.isArray(parsed.criteria) && parsed.criteria.length === 6 ? parsed.criteria : def.criteria
+        };
+    } catch (e) {
+        return getDefaultColorfulWorkState();
+    }
+}
+
+function saveColorfulWorkState(state) {
+    try {
+        localStorage.setItem(COLORFUL_WORK_STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+    updateColorfulWorkBanner();
+}
+
+function formatDisplayDate(isoStr) {
+    if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return '28.02.2027';
+    const [y, m, d] = isoStr.split('-');
+    return `${d}.${m}.${y}`;
+}
+
+function formatShortDayMonth(isoStr) {
+    if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return '28.02';
+    const [, m, d] = isoStr.split('-');
+    return `${d}.${m}`;
+}
+
+function getColorfulWorkDaysLeft(isoStr) {
+    const target = new Date((isoStr || '2027-02-28') + 'T00:00:00');
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    return Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+}
+
+function updateColorfulWorkBanner() {
+    const sub = document.getElementById('colorfulWorkBannerSub');
+    if (!sub) return;
+    const state = loadColorfulWorkState();
+    const doneCount = COLORFUL_WORK_TASKS.filter(t => state.done[t.id]).length;
+    const total = COLORFUL_WORK_TASKS.length;
+    const daysLeft = getColorfulWorkDaysLeft(state.targetDate);
+    const daysTxt = daysLeft > 0 ? `עוד ${daysLeft} ימים` : (daysLeft === 0 ? 'היום!' : 'המועד עבר');
+    sub.innerHTML = `${doneCount}/${total} תוצרים מוכנים • 6 קריטריונים • יעד: <strong>${formatDisplayDate(state.targetDate)}</strong> (${daysTxt})`;
+}
+
+let isColorfulWorkFromQuickStatus = false;
+
+function openColorfulWorkModal(fromQuickStatus = false) {
+    if (fromQuickStatus === true) {
+        isColorfulWorkFromQuickStatus = true;
+    }
+    const backBtn = document.getElementById('cwBackToReportBtn');
+    const returnFooterBtn = document.getElementById('cwReturnFooterBtn');
+    const closeFooterBtn = document.getElementById('cwCloseFooterBtn');
+    if (isColorfulWorkFromQuickStatus) {
+        if (backBtn) backBtn.style.display = 'inline-flex';
+        if (returnFooterBtn) returnFooterBtn.style.display = 'inline-flex';
+        if (closeFooterBtn) {
+            closeFooterBtn.style.background = '#f1f5f9';
+            closeFooterBtn.style.color = '#475569';
+            closeFooterBtn.style.border = '1px solid #cbd5e1';
+            closeFooterBtn.innerText = 'סגור הכל';
+        }
+    } else {
+        if (backBtn) backBtn.style.display = 'none';
+        if (returnFooterBtn) returnFooterBtn.style.display = 'none';
+        if (closeFooterBtn) {
+            closeFooterBtn.style.background = '#0f172a';
+            closeFooterBtn.style.color = '#ffffff';
+            closeFooterBtn.style.border = 'none';
+            closeFooterBtn.innerText = 'סגור';
+        }
+    }
+
+    renderColorfulWorkModal();
+    const modal = document.getElementById('colorfulWorkModal');
+    if (modal) modal.classList.add('open');
+}
+
+function closeColorfulWorkModal() {
+    isColorfulWorkFromQuickStatus = false;
+    const modal = document.getElementById('colorfulWorkModal');
+    if (modal) modal.classList.remove('open');
+}
+
+function handleColorfulWorkCloseX() {
+    if (isColorfulWorkFromQuickStatus) {
+        returnToQuickStatusFromColorfulWork();
+    } else {
+        closeColorfulWorkModal();
+    }
+}
+
+function returnToQuickStatusFromColorfulWork() {
+    const modal = document.getElementById('colorfulWorkModal');
+    if (modal) modal.classList.remove('open');
+    isColorfulWorkFromQuickStatus = false;
+    openQuickStatusModal();
+}
+
+function toggleColorfulWorkTask(taskId) {
+    const state = loadColorfulWorkState();
+    state.done[taskId] = !state.done[taskId];
+    saveColorfulWorkState(state);
+    renderColorfulWorkModal();
+}
+
+function setColorfulWorkTargetDate(dateStr) {
+    if (!dateStr) return;
+    const state = loadColorfulWorkState();
+    state.targetDate = dateStr;
+    saveColorfulWorkState(state);
+    renderColorfulWorkModal();
+}
+
+function updateColorfulWorkCriterion(idx, field, value) {
+    const state = loadColorfulWorkState();
+    if (!state.criteria[idx]) return;
+    if (field === 'score') {
+        const n = Math.max(0, Math.min(20, parseInt(value, 10) || 0));
+        state.criteria[idx].score = n;
+    } else {
+        state.criteria[idx][field] = value;
+    }
+    saveColorfulWorkState(state);
+    updateColorfulWorkScoreSummary(state);
+    if (field === 'name') {
+        renderColorfulWorkCriteria(state);
+    } else if (field === 'reason' || field === 'score') {
+        const warnEl = document.getElementById(`cw_reason_warn_${idx}`);
+        if (warnEl) {
+            const c = state.criteria[idx];
+            warnEl.style.display = (c.score > 0 && !String(c.reason || '').trim()) ? 'inline' : 'none';
+        }
+        const scoreValEl = document.getElementById(`cw_score_val_${idx}`);
+        if (scoreValEl && field === 'score') {
+            scoreValEl.textContent = `${state.criteria[idx].score}/20`;
+        }
+    }
+}
+
+function updateColorfulWorkScoreSummary(state) {
+    const sum = state.criteria.reduce((acc, c) => acc + (parseInt(c.score, 10) || 0), 0);
+    const capped = Math.min(100, sum);
+    const missingReason = state.criteria.filter(c => (parseInt(c.score, 10) || 0) > 0 && !String(c.reason || '').trim()).length;
+    const gap = Math.max(0, 120 - sum);
+
+    const badge = document.getElementById('cwScoreSummaryBadge');
+    if (badge) badge.textContent = `סה"כ: ${sum}/120 • ציון: ${capped}/100`;
+
+    const note = document.getElementById('cwGrowthGapNote');
+    if (note) {
+        let msg = `מרחב צמיחה ושיפור מזוהה: ${gap} נק' מתוך 120 (הציון המקסימלי לעבודה הוא 100).`;
+        if (missingReason > 0) {
+            msg += ` ⚠️ יש ${missingReason} קריטריונים עם ציון ללא נימוק מילולי (חובת נימוק!).`;
+        }
+        note.textContent = msg;
+    }
+}
+
+function renderColorfulWorkCriteria(state) {
+    const critContainer = document.getElementById('cwCriteriaContainer');
+    if (!critContainer) return;
+
+    critContainer.innerHTML = state.criteria.map((c, idx) => {
+        const optionsHtml = COLORFUL_WORK_CRITERIA_OPTIONS.map(opt =>
+            `<option value="${escapeHtml(opt)}" ${c.name === opt ? 'selected' : ''}>${escapeHtml(opt)}</option>`
+        ).join('');
+        const isCustom = c.name === 'קריטריון מותאם אישית';
+        const showWarn = (parseInt(c.score, 10) || 0) > 0 && !String(c.reason || '').trim();
+
+        return `
+            <div class="cw-criterion-card">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
+                    <div style="display: flex; align-items: center; gap: 6px; flex: 1; min-width: 190px;">
+                        <span style="font-size: 12px; font-weight: 800; color: #9a3412; background: #ffedd5; padding: 2px 7px; border-radius: 6px;">#${idx + 1}</span>
+                        <select onchange="updateColorfulWorkCriterion(${idx}, 'name', this.value)" style="flex: 1; border: 1px solid #cbd5e1; border-radius: 8px; padding: 5px 8px; font-family: inherit; font-size: 13px; font-weight: 700; color: #0f172a; background: #ffffff;">
+                            ${optionsHtml}
+                        </select>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <input type="range" min="0" max="20" step="1" value="${parseInt(c.score, 10) || 0}" oninput="updateColorfulWorkCriterion(${idx}, 'score', this.value)" style="width: 110px; accent-color: #ea580c;">
+                        <span id="cw_score_val_${idx}" style="font-size: 13px; font-weight: 800; color: #c2410c; min-width: 42px; text-align: left;">${parseInt(c.score, 10) || 0}/20</span>
+                    </div>
+                </div>
+                ${isCustom ? `<input type="text" placeholder="שם הקריטריון המותאם..." value="${escapeHtml(c.customName || '')}" oninput="updateColorfulWorkCriterion(${idx}, 'customName', this.value)" style="width: 100%; border: 1px solid #fdba74; border-radius: 8px; padding: 6px 10px; font-family: inherit; font-size: 12.5px; margin-bottom: 6px; box-sizing: border-box;">` : ''}
+                <textarea rows="2" placeholder="נימוק מילולי לציון (חובה)..." oninput="updateColorfulWorkCriterion(${idx}, 'reason', this.value)" style="width: 100%; border: 1px solid #e2e8f0; border-radius: 8px; padding: 6px 10px; font-family: inherit; font-size: 12.5px; resize: vertical; box-sizing: border-box;">${escapeHtml(c.reason || '')}</textarea>
+                <span id="cw_reason_warn_${idx}" style="display: ${showWarn ? 'inline' : 'none'}; font-size: 11px; font-weight: 700; color: #dc2626;">חובה להוסיף נימוק כדי שהציון ייחשב</span>
+            </div>
+        `;
+    }).join('');
+}
+
+function renderColorfulWorkModal() {
+    const state = loadColorfulWorkState();
+    const total = COLORFUL_WORK_TASKS.length;
+    const doneCount = COLORFUL_WORK_TASKS.filter(t => state.done[t.id]).length;
+    const pct = Math.round((doneCount / total) * 100);
+    const daysLeft = getColorfulWorkDaysLeft(state.targetDate);
+
+    const progressLabel = document.getElementById('cwProgressLabel');
+    if (progressLabel) progressLabel.textContent = `התקדמות: ${doneCount} מתוך ${total} סעיפים מוכנים (${pct}%)`;
+
+    const progressBar = document.getElementById('cwProgressBar');
+    if (progressBar) progressBar.style.width = `${pct}%`;
+
+    const daysLeftLabel = document.getElementById('cwDaysLeftLabel');
+    if (daysLeftLabel) {
+        const dTxt = daysLeft > 0 ? `עוד ${daysLeft} ימים` : (daysLeft === 0 ? 'היום!' : 'המועד עבר');
+        daysLeftLabel.textContent = `יעד: ${formatDisplayDate(state.targetDate)} • ${dTxt}`;
+    }
+
+    const dateInput = document.getElementById('cwTargetDateInput');
+    if (dateInput) dateInput.value = state.targetDate;
+
+    const listEl = document.getElementById('cwChecklistContainer');
+    if (listEl) {
+        listEl.innerHTML = COLORFUL_WORK_TASKS.map(t => {
+            const isDone = !!state.done[t.id];
+            return `
+                <label class="cw-task-row ${isDone ? 'done' : ''}">
+                    <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleColorfulWorkTask('${t.id}')">
+                    <div style="flex: 1;">
+                        <div style="font-size: 13.5px; font-weight: 800; color: ${isDone ? '#15803d' : '#0f172a'}; ${isDone ? 'text-decoration: line-through;' : ''}">${escapeHtml(t.title)}</div>
+                        <div style="font-size: 12px; color: #475569; margin-top: 2px;">${escapeHtml(t.desc)}</div>
+                    </div>
+                </label>
+            `;
+        }).join('');
+    }
+
+    renderColorfulWorkCriteria(state);
+    updateColorfulWorkScoreSummary(state);
+    updateColorfulWorkBanner();
+}
+
+async function syncColorfulWorkReminder(isWeeklyCheckIn = false) {
+    const state = loadColorfulWorkState();
+    const targetIso = state.targetDate || '2027-02-28';
+    const nextIso = (typeof getNextDay === 'function') ? getNextDay(targetIso) : targetIso;
+    const summary = isWeeklyCheckIn
+        ? '🎨 צ\'ק-אין שבועי: העבודה הצבעונית (15 דק\')'
+        : '🎨 הגשת "העבודה הצבעונית" – מיזם וחדשנות (יעקב ואריק)';
+    const description = isWeeklyCheckIn
+        ? `התקדמות קטנה של 15 דקות בעבודה הצבעונית.\nיעד הגשה: ${formatDisplayDate(targetIso)}\nמסמך הנחיות: ${COLORFUL_WORK_DOC_URL}\nמערכת Roshaket`
+        : `עבודת סיום סמסטר ג' – מסמך צבעוני, תוצר מדיה, הערכה עצמית (6 קריטריונים) ותכנון סיור.\nמסמך הנחיות: ${COLORFUL_WORK_DOC_URL}\nמערכת Roshaket`;
+
+    // Direct API sync if user already has Google Calendar token and it's the deadline event
+    if (!isWeeklyCheckIn && typeof googleAccessToken !== 'undefined' && googleAccessToken) {
+        try {
+            let calId = (typeof roshaketCalendarId !== 'undefined' && roshaketCalendarId && roshaketCalendarId !== 'undefined') ? roshaketCalendarId : 'primary';
+            if (typeof getValidCalendarId === 'function' && calId === 'primary') {
+                const cal = await getValidCalendarId().catch(() => null);
+                if (cal && cal.id) calId = cal.id;
+            }
+            const eventId = 'roshaketcolorfulwork2027';
+            const body = {
+                id: eventId,
+                summary,
+                description,
+                colorId: '6',
+                start: { date: targetIso },
+                end: { date: nextIso },
+                reminders: {
+                    useDefault: false,
+                    overrides: [
+                        { method: 'popup', minutes: 1440 },
+                        { method: 'email', minutes: 1440 },
+                        { method: 'popup', minutes: 120 }
+                    ]
+                }
+            };
+            const putRes = await fetch(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calId)}/events/${encodeURIComponent(eventId)}`, {
+                method: 'PATCH',
+                headers: { Authorization: `Bearer ${googleAccessToken}`, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ summary: body.summary, description: body.description, start: body.start, end: body.end, colorId: body.colorId, reminders: body.reminders })
+            });
+            if (putRes.ok) {
+                if (typeof showToast === 'function') showToast('✅ התזכורת עודכנה ביומן Google!');
+                return;
+            }
+            const postRes = await fetch(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calId)}/events`, {
+                method: 'POST',
+                headers: { Authorization: `Bearer ${googleAccessToken}`, 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            });
+            if (postRes.ok) {
+                if (typeof showToast === 'function') showToast('✅ נוספה תזכורת הגשה ליומן Google!');
+                return;
+            }
+        } catch (err) {
+            console.warn('Direct calendar reminder failed, falling back to template URL:', err);
+        }
+    }
+
+    // Fallback: open pre-filled Google Calendar event template (works without OAuth!)
+    const compactStart = isWeeklyCheckIn
+        ? (() => {
+            const d = new Date();
+            d.setDate(d.getDate() + 1);
+            const pad = n => String(n).padStart(2, '0');
+            return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T190000`;
+        })()
+        : targetIso.replace(/-/g, '');
+    const compactEnd = isWeeklyCheckIn
+        ? (() => {
+            const d = new Date();
+            d.setDate(d.getDate() + 1);
+            const pad = n => String(n).padStart(2, '0');
+            return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T191500`;
+        })()
+        : nextIso.replace(/-/g, '');
+
+    const params = new URLSearchParams({
+        action: 'TEMPLATE',
+        text: summary,
+        details: description,
+        dates: `${compactStart}/${compactEnd}`
+    });
+    if (isWeeklyCheckIn) {
+        const until = targetIso.replace(/-/g, '') + 'T235959Z';
+        params.set('recur', `RRULE:FREQ=WEEKLY;UNTIL=${until}`);
+    }
+    window.open(`https://calendar.google.com/calendar/render?${params.toString()}`, '_blank', 'noopener,noreferrer');
+    if (typeof showToast === 'function') {
+        showToast(isWeeklyCheckIn ? '🔁 נפתח חלון יצירת תזכורת שבועית ביומן' : '📅 נפתח חלון יצירת תזכורת הגשה ביומן');
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    try { updateColorfulWorkBanner(); } catch (e) {}
+});
 </script>
 
 </body>
