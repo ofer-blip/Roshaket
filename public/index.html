@@ -3848,8 +3848,8 @@ window.addEventListener('DOMContentLoaded', () => {
 <body>
 
 
-<!-- Welcome Screen (Landing Gate) -->
-<div class="welcome-screen-wrap" id="welcomeScreen">
+<!-- Welcome Screen (Landing Gate - hidden by default for zero-friction entry) -->
+<div class="welcome-screen-wrap hidden" id="welcomeScreen">
     <div class="welcome-card">
         <div class="welcome-top-bar">
             <div></div>
@@ -3900,11 +3900,11 @@ window.addEventListener('DOMContentLoaded', () => {
         <div class="welcome-actions-wrap">
             <button class="btn-welcome-primary" onclick="enterApp('google')">
                 <span>🔑</span>
-                <span>כניסה והרשמה עם חשבון Google</span>
+                <span>כניסה וסנכרון עם חשבון Google</span>
             </button>
             <button class="btn-welcome-secondary" onclick="enterApp('demo')">
                 <span>🚀</span>
-                <span>כניסה ישירה כאורחת (מצב דמו)</span>
+                <span>המשך ישירות ללוח המשימות</span>
             </button>
             <button class="btn-welcome-install" id="welcomeInstallAppBtn" onclick="triggerPwaInstall()" style="display: none;">
                 <span>📱</span>
@@ -3913,7 +3913,7 @@ window.addEventListener('DOMContentLoaded', () => {
         </div>
 
         <div style="text-align: center; margin-top: 12px; font-size: 13px; color: #475569; font-weight: 600;">
-            <span>💡 רישום או כניסה מתבצעים ישירות עם חשבון Google ומעניקים גישה קבועה</span>
+            <span>💡 כניסה מיידית ללא הרשמה – התחברות ל-Google נדרשת רק לסנכרון ליומן</span>
         </div>
 
         <div class="welcome-footer-tag">
@@ -3977,7 +3977,7 @@ window.addEventListener('DOMContentLoaded', () => {
                         <div style="padding: 10px 14px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; font-size: 12px; color: #475569;">
                             <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
                                 <div style="font-weight: 800; color: #1e1b4b; font-size: 13.5px;" id="menuUserDisplayName">משתמש מחובר</div>
-                                <span style="font-size: 10.5px; font-weight: 700; color: #4338ca; background: #eef2ff; padding: 2px 7px; border-radius: 999px;">v120</span>
+                                <span style="font-size: 10.5px; font-weight: 700; color: #4338ca; background: #eef2ff; padding: 2px 7px; border-radius: 999px;">v121</span>
                             </div>
                             <div style="font-size: 11.5px; color: #64748b; direction: ltr; text-align: right; word-break: break-all;" id="menuUserEmail"></div>
                         </div>
@@ -4075,6 +4075,20 @@ window.addEventListener('DOMContentLoaded', () => {
         </div>
     </div>
 
+
+    <!-- 0.5 Zero-Friction One-Click Calendar Sync CTA -->
+    <div id="heroCalendarSyncWrap" style="margin-bottom: 14px;">
+        <button type="button" id="heroCalendarSyncBtn" onclick="handleOneClickCalendarSync()" style="width: 100%; padding: 13px 18px; border-radius: 16px; border: 1.5px solid #818cf8; background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%); color: #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: right; box-shadow: 0 6px 20px rgba(79, 70, 229, 0.22); transition: transform 0.15s ease, box-shadow 0.15s ease; font-family: inherit;">
+            <div style="display: flex; align-items: center; gap: 12px; min-width: 0;">
+                <span style="width: 40px; height: 40px; border-radius: 12px; background: rgba(255, 255, 255, 0.18); display: flex; align-items: center; justify-content: center; font-size: 21px; flex-shrink: 0;">📅</span>
+                <div style="min-width: 0;">
+                    <div style="font-size: 15.5px; font-weight: 800; line-height: 1.25;">הכנס את כל מועדי הסמסטר ליומן ב-10 שניות</div>
+                    <div style="font-size: 12px; font-weight: 600; color: #e0e7ff; margin-top: 2px;">יוצר תת-יומן לימודים נקי ב-Google Calendar בלחיצה אחת • ללא הרשמה</div>
+                </div>
+            </div>
+            <span style="background: #ffffff; color: #4338ca; font-size: 12.5px; font-weight: 900; padding: 7px 14px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);">סנכרן עכשיו ⚡</span>
+        </button>
+    </div>
 
     <!-- 1. Full-Width Clean Quick Status Bar -->
     <div class="quick-status-bar" id="quickStatusBar" style="padding: 15px 20px; margin-bottom: 20px;" onclick="openQuickStatusModal()" title="מה המצב שלי כרגע?">
@@ -5928,6 +5942,7 @@ function renderTaskCardHtml(t) {
 
 function render() {
     const list = document.getElementById('weeksList');
+    if (!list) return;
     list.innerHTML = '';
 
     const currentAcademicW = getCurrentAcademicWeek();
@@ -6107,14 +6122,19 @@ function render() {
         `;
     }
 
-    // Update Counters
-    document.getElementById('totalTasksCount').innerText = totalTasks;
-    document.getElementById('doneTasksCount').innerText = doneCount;
-    document.getElementById('pendingTasksCount').innerText = (totalTasks - doneCount);
+    // Update Counters (null-safe)
+    const totalEl = document.getElementById('totalTasksCount');
+    const doneEl = document.getElementById('doneTasksCount');
+    const pendEl = document.getElementById('pendingTasksCount');
+    const pctEl = document.getElementById('progressPercent');
+    const barEl = document.getElementById('progressBar');
+    if (totalEl) totalEl.innerText = totalTasks;
+    if (doneEl) doneEl.innerText = doneCount;
+    if (pendEl) pendEl.innerText = (totalTasks - doneCount);
 
     const percent = totalTasks > 0 ? Math.round((doneCount / totalTasks) * 100) : 0;
-    document.getElementById('progressPercent').innerText = percent + '%';
-    document.getElementById('progressBar').style.width = percent + '%';
+    if (pctEl) pctEl.innerText = percent + '%';
+    if (barEl) barEl.style.width = percent + '%';
 
     updateSyncUI();
 
@@ -6558,7 +6578,7 @@ function handleAuthClick(withCalendar = false, onSuccessCallback = null) {
                 await fetchGoogleUserEmail();
 
                 // Silent Access: immediate login with background registration
-                proceedSuccessfulLogin(googleUserName || '');
+                proceedSuccessfulLogin(googleUserName || '', typeof onSuccessCallback === 'function');
 
                 // Background silent registration to Google Sheet
                 try {
@@ -6900,6 +6920,13 @@ async function handleCleanDuplicates() {
         document.getElementById('syncModalCurrentTask').innerText = err.message || 'אנא נסה שוב מאוחר יותר';
         document.getElementById('syncModalCloseBtn').style.display = 'inline-flex';
     }
+}
+
+function handleOneClickCalendarSync() {
+    if (typeof trackEvent === 'function') {
+        trackEvent('one_click_calendar_sync', { logged_in: Boolean(googleAccessToken) });
+    }
+    handleSyncAllToGoogle();
 }
 
 async function handleSyncAllToGoogle() {
@@ -7328,25 +7355,17 @@ function downloadICS() {
     showToast('קובץ היומן הורד בהצלחה!');
 }
 
-// Service Worker Registration for PWA (with instant update detection on load & resume)
+// Service Worker Registration for PWA (background update without disruptive mid-session reload)
 if ('serviceWorker' in navigator) {
-    let refreshing = false;
     let swRegistration = null;
     let lastSwUpdateCheck = 0;
 
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (!refreshing) {
-            refreshing = true;
-            window.location.reload();
-        }
-    });
-
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=120', { updateViaCache: 'none' })
+        navigator.serviceWorker.register('./sw.js?v=121', { updateViaCache: 'none' })
             .then(reg => {
                 swRegistration = reg;
-                reg.update();
-                console.log('Roshaket SW v120 Registered!', reg);
+                reg.update().catch(() => {});
+                console.log('Roshaket SW v121 Registered!', reg);
             })
             .catch(err => console.log('SW Registration failed: ', err));
     });
@@ -7659,7 +7678,8 @@ function openQuickStatusModal() {
     const vasselTargetDate = new Date(2027, 0, 27);
     const diffTime = vasselTargetDate - today;
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    document.getElementById('vasselDaysCountdown').innerText = diffDays > 0 ? `נותרו עוד ${diffDays} ימים להגשה` : 'מועד ההגשה עבר';
+    const vCountdownEl = document.getElementById('vasselDaysCountdown');
+    if (vCountdownEl) vCountdownEl.innerText = diffDays > 0 ? `נותרו עוד ${diffDays} ימים להגשה` : 'מועד ההגשה עבר';
 
     // 2. Mor Capstone
     const morFinalTasks = ['w4_c1', 'w6_c1', 'w7_c1', 'w9_c1', 'w10_c1', 'w11_c1', 'w13_c1'];
@@ -7919,7 +7939,7 @@ async function enterApp(mode) {
     }
 }
 
-// Smart Gate: Return users directly to their board without welcome screen jump
+// Zero-Friction Entry: Always land directly on the live board without blocking welcome gate
 window.addEventListener('DOMContentLoaded', () => {
     if (typeof trackEvent === 'function') {
         trackEvent('app_opened', {
@@ -7927,16 +7947,10 @@ window.addEventListener('DOMContentLoaded', () => {
             is_ios: isIOS()
         });
     }
-    const gatePassed = localStorage.getItem('roshaket_gate_passed') || sessionStorage.getItem('roshaket_gate_passed');
-    const hasUser = localStorage.getItem('roshaket_user_email') || localStorage.getItem('roshaket_user_name');
-    if (gatePassed || hasUser || location.protocol === 'file:') {
-        hideWelcomeScreen();
-        sessionStorage.setItem('roshaket_gate_passed', 'true');
-        localStorage.setItem('roshaket_gate_passed', 'true');
-        if (location.protocol === 'file:') proceedSuccessfulLogin('עופר');
-    } else {
-        showWelcomeScreen();
-    }
+    hideWelcomeScreen();
+    sessionStorage.setItem('roshaket_gate_passed', 'true');
+    localStorage.setItem('roshaket_gate_passed', 'true');
+    if (location.protocol === 'file:') proceedSuccessfulLogin('עופר');
 });
 
 // Close modals on Escape key
@@ -10429,7 +10443,7 @@ if (isUserLoggedIn && googleUserEmail) {
 
 // PRIMARY_ADMIN_EMAIL declared at top
 
-async function proceedSuccessfulLogin(userName) {
+async function proceedSuccessfulLogin(userName, skipOnboardingModal = false) {
     if (typeof trackEvent === 'function') trackEvent('login_google_success', { user: userName, email: googleUserEmail });
     if (userName && !localStorage.getItem('roshaket_user_name')) {
         localStorage.setItem('roshaket_user_name', userName);
@@ -10457,10 +10471,11 @@ async function proceedSuccessfulLogin(userName) {
     });
 
     render();
-    if (pendingGuidedSync || !localStorage.getItem('roshaket_initial_sync_done')) {
+    if (!skipOnboardingModal && (pendingGuidedSync || !localStorage.getItem('roshaket_initial_sync_done'))) {
         pendingGuidedSync = false;
         openOnboardingSyncModal();
     } else if (localStorage.getItem('roshaket_cal_scope_granted') === 'true') {
+        pendingGuidedSync = false;
         ensureRoshaketCalendarExists();
     }
 }
@@ -11231,7 +11246,7 @@ let _roshaketClientErrorsSent = 0;
 function reportClientError(msg) {
     if (_roshaketClientErrorsSent >= 3 || typeof trackEvent !== 'function') return;
     _roshaketClientErrorsSent++;
-    trackEvent('client_error', { msg: String(msg || '').slice(0, 180), ver: 'v97' });
+    trackEvent('client_error', { msg: String(msg || '').slice(0, 180), ver: 'v121' });
 }
 window.addEventListener('error', (e) => {
     if (e && e.message) reportClientError(`${e.message} (${e.lineno || 0})`);
@@ -11265,7 +11280,7 @@ async function submitUserFeedback() {
     const fbType = typeEl ? typeEl.value : 'פידבק';
     const userDisplay = (typeof googleUserName !== 'undefined' && googleUserName) ? googleUserName : 'אורח/ת';
     const userEmail = (typeof googleUserEmail !== 'undefined' && googleUserEmail) ? googleUserEmail : '';
-    const diagMeta = `v97 | ${isRunningStandalone() ? 'PWA' : 'Web'} | ${window.innerWidth}x${window.innerHeight} | ${navigator.userAgent.slice(0, 75)}`;
+    const diagMeta = `v121 | ${isRunningStandalone() ? 'PWA' : 'Web'} | ${window.innerWidth}x${window.innerHeight} | ${navigator.userAgent.slice(0, 75)}`;
 
     if (btn) { btn.disabled = true; btn.innerText = '⏳ שולח...'; }
     try {
