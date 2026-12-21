@@ -3982,7 +3982,7 @@ window.addEventListener('DOMContentLoaded', () => {
                         <div style="padding: 10px 14px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; font-size: 12px; color: #475569;">
                             <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
                                 <div style="font-weight: 800; color: #1e1b4b; font-size: 13.5px;" id="menuUserDisplayName">משתמש מחובר</div>
-                                <span style="font-size: 10.5px; font-weight: 700; color: #4338ca; background: #eef2ff; padding: 2px 7px; border-radius: 999px;">v122</span>
+                                <span style="font-size: 10.5px; font-weight: 700; color: #4338ca; background: #eef2ff; padding: 2px 7px; border-radius: 999px;">v123</span>
                             </div>
                             <div style="font-size: 11.5px; color: #64748b; direction: ltr; text-align: right; word-break: break-all;" id="menuUserEmail"></div>
                         </div>
@@ -4081,18 +4081,20 @@ window.addEventListener('DOMContentLoaded', () => {
     </div>
 
 
-    <!-- 0.5 Zero-Friction One-Click Calendar Sync CTA -->
-    <div id="heroCalendarSyncWrap" style="margin-bottom: 14px;">
-        <button type="button" id="heroCalendarSyncBtn" onclick="handleOneClickCalendarSync()" style="width: 100%; padding: 13px 18px; border-radius: 16px; border: 1.5px solid #818cf8; background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%); color: #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: right; box-shadow: 0 6px 20px rgba(79, 70, 229, 0.22); transition: transform 0.15s ease, box-shadow 0.15s ease; font-family: inherit;">
-            <div style="display: flex; align-items: center; gap: 12px; min-width: 0;">
-                <span style="width: 40px; height: 40px; border-radius: 12px; background: rgba(255, 255, 255, 0.18); display: flex; align-items: center; justify-content: center; font-size: 21px; flex-shrink: 0;">📅</span>
-                <div style="min-width: 0;">
-                    <div style="font-size: 15.5px; font-weight: 800; line-height: 1.25;">הכנס את כל מועדי הסמסטר ליומן ב-10 שניות</div>
-                    <div style="font-size: 12px; font-weight: 600; color: #e0e7ff; margin-top: 2px;">יוצר תת-יומן לימודים נקי ב-Google Calendar בלחיצה אחת • ללא הרשמה</div>
-                </div>
+    <!-- 0.5 Slim Dismissible One-Click Calendar Sync Strip -->
+    <div class="whats-new-bubble" id="heroCalendarSyncWrap" style="margin-bottom: 12px; border-color: #c7d2fe; background: #f8faff; cursor: default;">
+        <div class="whats-new-bubble-left" onclick="handleOneClickCalendarSync()" style="cursor: pointer;">
+            <div class="whats-new-bubble-icon" style="background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%); font-size: 16px;">📅</div>
+            <div class="whats-new-bubble-text">
+                <div class="whats-new-bubble-title" style="color: #1e1b4b;">סנכרון מועדי הסמסטר ליומן</div>
             </div>
-            <span style="background: #ffffff; color: #4338ca; font-size: 12.5px; font-weight: 900; padding: 7px 14px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);">סנכרן עכשיו ⚡</span>
-        </button>
+        </div>
+        <div class="whats-new-bubble-actions">
+            <button type="button" class="btn-whats-new-open" onclick="handleOneClickCalendarSync()" style="padding: 6px 12px; font-size: 12px;">
+                <span>ב-10 שניות ⚡</span>
+            </button>
+            <button type="button" class="btn-whats-new-dismiss" onclick="dismissHeroCalendarSync()" title="הסתר" aria-label="הסתר">✕</button>
+        </div>
     </div>
 
     <!-- 1. Full-Width Clean Quick Status Bar -->
@@ -6934,6 +6936,20 @@ function handleOneClickCalendarSync() {
     handleSyncAllToGoogle();
 }
 
+function dismissHeroCalendarSync() {
+    localStorage.setItem('roshaket_hide_sync_banner', 'true');
+    const el = document.getElementById('heroCalendarSyncWrap');
+    if (el) el.style.display = 'none';
+}
+
+function updateHeroCalendarSyncVisibility() {
+    const el = document.getElementById('heroCalendarSyncWrap');
+    if (!el) return;
+    const isHidden = localStorage.getItem('roshaket_hide_sync_banner') === 'true' ||
+                     localStorage.getItem('roshaket_initial_sync_done') === 'true';
+    el.style.display = isHidden ? 'none' : 'flex';
+}
+
 async function handleSyncAllToGoogle() {
     if (!googleAccessToken || localStorage.getItem('roshaket_cal_scope_granted') !== 'true') {
         handleAuthClick(true, () => handleSyncAllToGoogle());
@@ -7366,11 +7382,11 @@ if ('serviceWorker' in navigator) {
     let lastSwUpdateCheck = 0;
 
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=122', { updateViaCache: 'none' })
+        navigator.serviceWorker.register('./sw.js?v=123', { updateViaCache: 'none' })
             .then(reg => {
                 swRegistration = reg;
                 reg.update().catch(() => {});
-                console.log('Roshaket SW v122 Registered!', reg);
+                console.log('Roshaket SW v123 Registered!', reg);
             })
             .catch(err => console.log('SW Registration failed: ', err));
     });
@@ -7953,6 +7969,7 @@ window.addEventListener('DOMContentLoaded', () => {
         });
     }
     hideWelcomeScreen();
+    updateHeroCalendarSyncVisibility();
     sessionStorage.setItem('roshaket_gate_passed', 'true');
     localStorage.setItem('roshaket_gate_passed', 'true');
     if (location.protocol === 'file:') proceedSuccessfulLogin('עופר');
@@ -11251,7 +11268,7 @@ let _roshaketClientErrorsSent = 0;
 function reportClientError(msg) {
     if (_roshaketClientErrorsSent >= 3 || typeof trackEvent !== 'function') return;
     _roshaketClientErrorsSent++;
-    trackEvent('client_error', { msg: String(msg || '').slice(0, 180), ver: 'v122' });
+    trackEvent('client_error', { msg: String(msg || '').slice(0, 180), ver: 'v123' });
 }
 window.addEventListener('error', (e) => {
     if (e && e.message) reportClientError(`${e.message} (${e.lineno || 0})`);
@@ -11285,7 +11302,7 @@ async function submitUserFeedback() {
     const fbType = typeEl ? typeEl.value : 'פידבק';
     const userDisplay = (typeof googleUserName !== 'undefined' && googleUserName) ? googleUserName : 'אורח/ת';
     const userEmail = (typeof googleUserEmail !== 'undefined' && googleUserEmail) ? googleUserEmail : '';
-    const diagMeta = `v122 | ${isRunningStandalone() ? 'PWA' : 'Web'} | ${window.innerWidth}x${window.innerHeight} | ${navigator.userAgent.slice(0, 75)}`;
+    const diagMeta = `v123 | ${isRunningStandalone() ? 'PWA' : 'Web'} | ${window.innerWidth}x${window.innerHeight} | ${navigator.userAgent.slice(0, 75)}`;
 
     if (btn) { btn.disabled = true; btn.innerText = '⏳ שולח...'; }
     try {
