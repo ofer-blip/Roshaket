@@ -3957,8 +3957,13 @@ window.addEventListener('DOMContentLoaded', () => {
                 </div>
             </div>
             
-            <!-- Ultra Clean Serene Header Actions: Bell (🔔) and 3-Dots Menu (⋮) only -->
+            <!-- Clean Header Actions: Help (?), Bell (🔔) and 3-Dots Menu (⋮) -->
             <div class="header-actions-col" style="display: flex; align-items: center; gap: 8px; justify-content: flex-end;">
+                <!-- Quick Help / Welcome Explanation Button (?) -->
+                <button class="btn-icon-round" onclick="showWelcomeScreen()" title="הסבר ועזרה על ראשקט" aria-label="הסבר ועזרה" style="font-weight: 800; font-size: 16px;">
+                    ?
+                </button>
+
                 <!-- What's New Bell Notification Button (🔔) -->
                 <div class="btn-bell-wrap">
                     <button class="btn-icon-round" onclick="openWhatsNewModal()" title="מה חדש בראשקט? עדכונים וסיכומי שיעור">
@@ -3977,7 +3982,7 @@ window.addEventListener('DOMContentLoaded', () => {
                         <div style="padding: 10px 14px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; font-size: 12px; color: #475569;">
                             <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
                                 <div style="font-weight: 800; color: #1e1b4b; font-size: 13.5px;" id="menuUserDisplayName">משתמש מחובר</div>
-                                <span style="font-size: 10.5px; font-weight: 700; color: #4338ca; background: #eef2ff; padding: 2px 7px; border-radius: 999px;">v121</span>
+                                <span style="font-size: 10.5px; font-weight: 700; color: #4338ca; background: #eef2ff; padding: 2px 7px; border-radius: 999px;">v122</span>
                             </div>
                             <div style="font-size: 11.5px; color: #64748b; direction: ltr; text-align: right; word-break: break-all;" id="menuUserEmail"></div>
                         </div>
@@ -7361,11 +7366,11 @@ if ('serviceWorker' in navigator) {
     let lastSwUpdateCheck = 0;
 
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=121', { updateViaCache: 'none' })
+        navigator.serviceWorker.register('./sw.js?v=122', { updateViaCache: 'none' })
             .then(reg => {
                 swRegistration = reg;
                 reg.update().catch(() => {});
-                console.log('Roshaket SW v121 Registered!', reg);
+                console.log('Roshaket SW v122 Registered!', reg);
             })
             .catch(err => console.log('SW Registration failed: ', err));
     });
@@ -11246,7 +11251,7 @@ let _roshaketClientErrorsSent = 0;
 function reportClientError(msg) {
     if (_roshaketClientErrorsSent >= 3 || typeof trackEvent !== 'function') return;
     _roshaketClientErrorsSent++;
-    trackEvent('client_error', { msg: String(msg || '').slice(0, 180), ver: 'v121' });
+    trackEvent('client_error', { msg: String(msg || '').slice(0, 180), ver: 'v122' });
 }
 window.addEventListener('error', (e) => {
     if (e && e.message) reportClientError(`${e.message} (${e.lineno || 0})`);
@@ -11280,7 +11285,7 @@ async function submitUserFeedback() {
     const fbType = typeEl ? typeEl.value : 'פידבק';
     const userDisplay = (typeof googleUserName !== 'undefined' && googleUserName) ? googleUserName : 'אורח/ת';
     const userEmail = (typeof googleUserEmail !== 'undefined' && googleUserEmail) ? googleUserEmail : '';
-    const diagMeta = `v121 | ${isRunningStandalone() ? 'PWA' : 'Web'} | ${window.innerWidth}x${window.innerHeight} | ${navigator.userAgent.slice(0, 75)}`;
+    const diagMeta = `v122 | ${isRunningStandalone() ? 'PWA' : 'Web'} | ${window.innerWidth}x${window.innerHeight} | ${navigator.userAgent.slice(0, 75)}`;
 
     if (btn) { btn.disabled = true; btn.innerText = '⏳ שולח...'; }
     try {
